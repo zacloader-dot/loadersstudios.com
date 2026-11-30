@@ -22,9 +22,9 @@ def relink(doc, path):
 PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.app"
 CH = "https://find-and-update.company-information.service.gov.uk/company/17225067"
 
-def page(path, title, description, body, theme=""):
+def page(path, title, description, body, theme="", scroll=False):
     links = """<li><a href="/#apps">Our apps</a></li>
-    <li><a href="/#log">Studio log</a></li>
+    <li><a href="/#news">News</a></li>
     <li><a href="/#contact">Contact</a></li>"""
     nav = f"""
 <ul class="nav-list nav-wide">{links}</ul>
@@ -42,6 +42,7 @@ def page(path, title, description, body, theme=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+{'<link rel="stylesheet" href="/assets/scroll.css">' if scroll else ""}
 </head>
 <body class="{theme}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +65,7 @@ def page(path, title, description, body, theme=""):
 </div>
 </footer>
 <script src="/assets/menu.js" defer></script>
+{'<script src="/assets/scroll.js"></script>' if scroll else ""}
 </body>
 </html>
 """
@@ -84,50 +86,11 @@ def board_row(name, href, tile, line, done, status_html):
 <p class="app-status">{status_html}</p>
 </li>"""
 
-home = f"""
-<section class="hero container">
-<h1>Small apps that do one thing <span class="highlight">really well.</span></h1>
-<p class="lead">Games, calm sounds and handy tools from a family-run studio in England.</p>
-<div class="actions"><a class="button" href="#apps">See our apps</a><a class="button button-quiet" href="#contact">Get in touch</a></div>
-</section>
-
-<section class="section container" id="apps" aria-labelledby="apps-title">
-<div class="section-head"><h2 id="apps-title">What we're making</h2><p>Updated <time datetime="2026-11-28">28 November 2026</time></p></div>
-<ul class="board">
-{board_row("Quizenshi", "https://quizenshi.com", "tile-quizenshi", "Anime quiz battles", 6, f'<a href="{PLAY_QUIZENSHI}">Live on Google Play</a>')}
-{board_row("Sleep sounds", "/sleep-sounds/", "tile-sleep", "Calm and vacuum sounds for sleep", 3, '<a href="/sleep-sounds/">Coming in December</a>')}
-{board_row("Pounds Left", "", "tile-pounds", "UK take-home pay calculator", 3, "Building")}
-{board_row("Site snagging app", "", "tile-site", "Snagging reports for builders", 3, "Building")}
-</ul>
-</section>
-
-<section class="section container" id="log" aria-labelledby="log-title">
-<div class="section-head"><h2 id="log-title">Studio log</h2></div>
-<ol class="log">
-<li><time datetime="2026-11-28">28 Nov 2026</time><div><h3>Quizenshi is out on Google Play</h3><p>Our first game is live in the UK. Free, with no adverts and nothing to buy.</p></div></li>
-<li><time datetime="2026-11-27">27 Nov 2026</time><div><h3>The vacuums sound right</h3><p>The first vacuum cleaner sounds for our sleep app passed the test at home.</p></div></li>
-<li><time datetime="2026-11-27">27 Nov 2026</time><div><h3>Pounds Left gets its name</h3><p>Our take-home pay calculator has a name. Website first, then the app.</p></div></li>
-<li><time datetime="2026-11-23">23 Nov 2026</time><div><h3>quizenshi.com goes live</h3><p>Quizenshi has its own website, with its privacy policy and terms.</p></div></li>
-</ol>
-</section>
-
-<section class="section container" aria-labelledby="family-title">
-<div class="band">
-<div><h2 id="family-title">The Loader family's studio</h2><p style="margin-top:16px">Named after our family. Every app is tested at home first.</p></div>
-<ul><li>Free to start, never a paywall at the door</li><li>Clear prices and easy to cancel</li><li>No adverts in apps for children</li></ul>
-</div>
-</section>
-
-<section class="section container" id="contact" aria-labelledby="contact-title">
-<div class="section-head"><h2 id="contact-title">Get in touch</h2></div>
-<div class="contact">
-<div><h3>Help with an app</h3><p><a href="mailto:support@loadersstudios.com">support@loadersstudios.com</a></p></div>
-<div><h3>Everything else</h3><p><a href="mailto:hello@loadersstudios.com">hello@loadersstudios.com</a></p></div>
-</div>
-</section>
-"""
-page("index.html", "Loaders Studios - small apps that do one thing really well",
-     "Loaders Studios is a family-run app studio in England making games, calm sounds and handy tools.", home)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "home.html"), encoding="utf-8") as f:
+    home = f.read()
+page("index.html", "Loaders Studios - games and apps worth keeping",
+     "Loaders Studios is an independent app studio in England. Makers of Quizenshi, out now on Google Play.", home,
+     theme="home", scroll=True)
 
 sleep = """
 <section class="app-hero container">
