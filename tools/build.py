@@ -151,7 +151,8 @@ SLEEP_PRIVACY = """
 
 <h2>Google Play</h2>
 <p>Google Play handles downloads and updates under Google's own privacy policy. Google may send us anonymous crash and performance reports, which we use only to fix problems.</p>
-<p>When memberships arrive, Google Play takes the payment. We never see your card details; Google gives us an order number so we can help with refunds.</p>
+<h2>Memberships and payments</h2>
+<p>Optional memberships (on sale soon) are bought through Google Play, and Google Play takes the payment. We never see, receive or keep your card or bank details. Google tells us which membership was bought, its order number and whether it is still active, so the app can unlock the members' sounds and we can help you with a refund. We keep that only as long as we need it for those purposes and for our tax records.</p>
 
 <h2>Emails to us</h2>
 <p>If you email us, we use what you send only to answer you. We delete support emails 12 months after the last message.</p>
@@ -184,7 +185,14 @@ SLEEP_TERMS = """
 <p>The app plays sounds. It is not a medical device and does not diagnose or treat anything. Keep the volume at a comfortable level, and when using it for a baby, keep the volume low and the phone well away from the cot.</p>
 
 <h2>Memberships</h2>
-<p>Memberships are not on sale yet. When they arrive, they are bought and cancelled through Google Play, the price is shown before you pay, and you can ask for a refund within 14 days by emailing us with your Google Play order number. The free sounds stay free.</p>
+<p>Memberships are optional and on sale soon. The free sounds stay free.</p>
+<ul>
+<li><strong>Prices:</strong> £1.99 a month, £12.99 a year, or £24.99 once for life (UK prices). The price shown in Google Play before you pay is the one that applies.</li>
+<li><strong>Paying:</strong> you buy through Google Play, which takes the payment. We never see or keep your card or bank details.</li>
+<li><strong>Renewing:</strong> monthly and yearly memberships renew automatically at the end of each period until you cancel. The lifetime membership is a single payment and never renews.</li>
+<li><strong>Cancelling:</strong> open the Google Play Store app, tap your profile picture, then Payments and subscriptions, then Subscriptions, choose HomeHum and tap Cancel subscription. Deleting the app does not cancel it. After you cancel, you keep the members' sounds until the end of the period you have paid for.</li>
+<li><strong>Refunds:</strong> refunds are made through Google Play under Google Play's refund policy. Ask Google Play from your order history, or email us with your Google Play order number and we will help.</li>
+</ul>
 
 <h2>Keeping it working</h2>
 <p>We work hard to keep the app reliable, but it is provided as it is, and we may change or retire sounds or features. Nothing in these terms affects your legal rights as a consumer.</p>
