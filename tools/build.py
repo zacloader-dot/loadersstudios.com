@@ -95,9 +95,9 @@ page("index.html", "Loaders Studios - games and apps worth keeping",
 sleep = """
 <section class="app-hero container">
 <div>
-<h1>Sleep sounds</h1>
+<h1>HomeHum</h1>
 <p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Real vacuum cleaners, white, pink and brown noise, rain and fans, playing all night with no adverts.</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=Sleep%20sounds">Email us</a></div>
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=HomeHum">Email us</a></div>
 <p style="margin-top:20px;color:var(--text-soft)">Coming to Google Play in December.</p>
 </div>
 <div class="shot">Screenshot from the app goes here</div>
@@ -114,10 +114,10 @@ sleep = """
 <section class="section container" id="faq" aria-labelledby="faq-title">
 <div class="section-head"><h2 id="faq-title">Questions</h2></div>
 <div class="faq">
-<details><summary>Does it keep playing with the screen off?</summary><p>Yes. It plays until you stop it or the timer ends, with controls on your lock screen.</p></details>
+<details><summary>Does it keep playing with the screen off?</summary><p>Yes. It plays until you stop it or the timer ends.</p></details>
 <details><summary>Is it really free?</summary><p>Yes. The 16 free sounds stay free. A membership with extra sounds and bigger mixes comes later, and is optional.</p></details>
 <details><summary>Does it need the internet?</summary><p>No. Every sound is in the app, so it works on a plane, in a tent or with the wifi off.</p></details>
-<details><summary>How do I get help?</summary><p>Email <a href="mailto:support@loadersstudios.com?subject=Sleep%20sounds">support@loadersstudios.com</a> with the app's name in the subject.</p></details>
+<details><summary>How do I get help?</summary><p>Email <a href="mailto:support@loadersstudios.com?subject=HomeHum">support@loadersstudios.com</a> with the app's name in the subject.</p></details>
 </div>
 </section>
 
@@ -126,16 +126,16 @@ sleep = """
 <p><a href="/sleep-sounds/privacy/">Privacy policy</a> and <a href="/sleep-sounds/terms/">terms of use</a> for the app.</p>
 </section>
 """
-page("sleep-sounds/index.html", "Sleep sounds - Loaders Studios",
+page("sleep-sounds/index.html", "HomeHum: Sleep Sounds - Loaders Studios",
      "Calm sounds for sleep with real vacuum cleaners, white, pink and brown noise, rain and fans. No adverts.", sleep, "theme-sleep")
 
 SLEEP_PRIVACY = """
 <article class="legal container">
-<h1>Sleep sounds: privacy policy</h1>
-<p class="updated">Last updated <time datetime="2026-11-28">28 November 2026</time></p>
+<h1>HomeHum: privacy policy</h1>
+<p class="updated">Last updated <time datetime="2026-12-01">1 December 2026</time></p>
 
 <h2>Who we are</h2>
-<p>The Sleep sounds app is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). We are registered with the Information Commissioner's Office (registration ZC310438). For anything about your data, email <a href="mailto:support@loadersstudios.com?subject=Sleep%20sounds%20privacy">support@loadersstudios.com</a>.</p>
+<p>The HomeHum app ("HomeHum: Sleep Sounds") is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). We are registered with the Information Commissioner's Office (registration ZC310438). For anything about your data, email <a href="mailto:support@loadersstudios.com?subject=HomeHum%20privacy">support@loadersstudios.com</a>.</p>
 
 <h2>The short version</h2>
 <ul>
@@ -146,7 +146,7 @@ SLEEP_PRIVACY = """
 </ul>
 
 <h2>Play stats</h2>
-<p>After you tap Start, the app tells us when it is first opened, which sound is started, when a timer is set, when a mix is made, and, once memberships arrive, when the members screen is opened and when someone joins. These counts carry no name, no account and no device or advertising ID.</p>
+<p>After you tap Start, the app tells us when it is opened, which sound or mix is started, when a timer is set, when a second sound is added to a mix, and how long the sound played and whether Stop or the timer ended it. Each count also says how many days ago the app was installed. These counts carry no name, no account and no device or advertising ID. You can turn play stats off at any time in Settings (Share play stats).</p>
 <p>They are collected by Aptabase on servers in the European Union and kept for up to five years. We use them to see which sounds people play, so we can make the app better. Our lawful basis is our legitimate interest in improving the app.</p>
 
 <h2>Google Play</h2>
@@ -160,22 +160,22 @@ SLEEP_PRIVACY = """
 <p>The app is made for adults, including parents settling a baby. It does not ask for any information about children.</p>
 
 <h2>Your rights</h2>
-<p>You can ask us what we hold about you, ask us to correct or delete it, or object to how we use it, by emailing <a href="mailto:support@loadersstudios.com?subject=Sleep%20sounds%20privacy">support@loadersstudios.com</a>. Because play stats carry no ID, we usually cannot pick out your own. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
+<p>You can ask us what we hold about you, ask us to correct or delete it, or object to how we use it, by emailing <a href="mailto:support@loadersstudios.com?subject=HomeHum%20privacy">support@loadersstudios.com</a>. Because play stats carry no ID, we usually cannot pick out your own. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, we update it here and change the date at the top.</p>
 </article>
 """
-page("sleep-sounds/privacy/index.html", "Sleep sounds privacy policy - Loaders Studios",
-     "How the Sleep sounds app by Loaders Studios Ltd handles data.", SLEEP_PRIVACY, "theme-sleep")
+page("sleep-sounds/privacy/index.html", "HomeHum privacy policy - Loaders Studios",
+     "How the HomeHum app by Loaders Studios Ltd handles data.", SLEEP_PRIVACY, "theme-sleep")
 
 SLEEP_TERMS = """
 <article class="legal container">
-<h1>Sleep sounds: terms of use</h1>
-<p class="updated">Last updated <time datetime="2026-11-28">28 November 2026</time></p>
+<h1>HomeHum: terms of use</h1>
+<p class="updated">Last updated <time datetime="2026-12-01">1 December 2026</time></p>
 
 <h2>Who we are</h2>
-<p>The Sleep sounds app is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). Contact us at <a href="mailto:support@loadersstudios.com?subject=Sleep%20sounds">support@loadersstudios.com</a>.</p>
+<p>The HomeHum app ("HomeHum: Sleep Sounds") is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). Contact us at <a href="mailto:support@loadersstudios.com?subject=HomeHum">support@loadersstudios.com</a>.</p>
 
 <h2>Using the app</h2>
 <p>The app is free to download and use for your own, non-commercial use. Please do not copy, sell or share the sounds outside the app.</p>
@@ -193,8 +193,8 @@ SLEEP_TERMS = """
 <p>These terms are governed by the law of England and Wales.</p>
 </article>
 """
-page("sleep-sounds/terms/index.html", "Sleep sounds terms of use - Loaders Studios",
-     "Terms of use for the Sleep sounds app by Loaders Studios Ltd.", SLEEP_TERMS, "theme-sleep")
+page("sleep-sounds/terms/index.html", "HomeHum terms of use - Loaders Studios",
+     "Terms of use for the HomeHum app by Loaders Studios Ltd.", SLEEP_TERMS, "theme-sleep")
 
 DEFECT = """
 <section class="app-hero container">
