@@ -196,6 +196,117 @@ SLEEP_TERMS = """
 page("sleep-sounds/terms/index.html", "Sleep sounds terms of use - Loaders Studios",
      "Terms of use for the Sleep sounds app by Loaders Studios Ltd.", SLEEP_TERMS, "theme-sleep")
 
+DEFECT = """
+<section class="app-hero container">
+<div>
+<h1>DefectLoop</h1>
+<p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Snagging and site reports from your phone. Take the photo, say what is wrong, and send a branded PDF before you leave site.</p>
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
+<p style="margin-top:20px;color:var(--text-soft)">Coming to Google Play.</p>
+</div>
+<div class="shot">Screenshot from the app goes here</div>
+</section>
+
+<section class="section container" aria-label="What you get">
+<div class="features">
+<div><h2 style="font-size:1.3rem">Say it, do not type it</h2><p>Speak or type one sentence. The app sorts it into a title, a location, a trade and a priority, with no signal needed.</p></div>
+<div><h2 style="font-size:1.3rem">Mark up the photo</h2><p>Draw an arrow, a circle or a box on the photo so nobody has to guess what you mean.</p></div>
+<div><h2 style="font-size:1.3rem">A report that looks like yours</h2><p>Your logo, your contact lines and your signature on a clean PDF, shared from your own email.</p></div>
+</div>
+</section>
+
+<section class="section container" id="faq" aria-labelledby="faq-title">
+<div class="section-head"><h2 id="faq-title">Questions</h2></div>
+<div class="faq">
+<details><summary>Do I need an account?</summary><p>No. Open the app and start a project. Nothing to sign up to.</p></details>
+<details><summary>Where are my reports kept?</summary><p>On your phone, and nowhere else. A report leaves the phone only when you share it. Deleting the app deletes what is in it, so share the reports you need to keep first.</p></details>
+<details><summary>Does it work with no signal?</summary><p>Yes. Taking photos, sorting your words and making the PDF all happen on the phone.</p></details>
+<details><summary>Does it tell me whether work meets the regulations?</summary><p>No. It records what you saw and said. Judging the work is your job.</p></details>
+<details><summary>How do I get help?</summary><p>Email <a href="mailto:support@loadersstudios.com?subject=DefectLoop">support@loadersstudios.com</a> with the app's name in the subject.</p></details>
+</div>
+</section>
+
+<section class="section container" aria-labelledby="legal-title">
+<div class="section-head"><h2 id="legal-title">Privacy and terms</h2></div>
+<p><a href="/defectloop/privacy/">Privacy policy</a> and <a href="/defectloop/terms/">terms of use</a> for the app.</p>
+</section>
+"""
+page("defectloop/index.html", "DefectLoop - Loaders Studios",
+     "Snagging and site reports from your phone: photo, voice, a branded PDF. No account, and your reports stay on your phone.", DEFECT)
+
+DEFECT_PRIVACY = """
+<article class="legal container">
+<h1>DefectLoop: privacy policy</h1>
+<p class="updated">Last updated <time datetime="2026-11-30">30 November 2026</time></p>
+
+<h2>Who we are</h2>
+<p>The DefectLoop app is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). We are registered with the Information Commissioner's Office (registration ZC310438). For anything about your data, email <a href="mailto:support@loadersstudios.com?subject=DefectLoop%20privacy">support@loadersstudios.com</a>.</p>
+
+<h2>The short version</h2>
+<ul>
+<li>No account, no adverts, no tracking and no advertising ID.</li>
+<li>Your projects, entries, photos, logo and signature are kept on your phone only. Nothing is sent to us.</li>
+<li>A report leaves your phone only when you share or email it yourself.</li>
+</ul>
+
+<h2>What the app uses on your phone</h2>
+<p>The camera and your photo library are used only when you add a photo to an entry or choose a logo. The app does not record sound: when you dictate, your phone's own keyboard turns your speech into text, under your phone maker's privacy policy.</p>
+
+<h2>Reports you send</h2>
+<p>When you tap Share or Email, your phone's own share or mail screen opens with the PDF. You choose who gets it, and it goes through the app or mail account you pick. We never receive a copy.</p>
+
+<h2>Other people in your photos and reports</h2>
+<p>Site photos and reports can show or name other people. You decide what to capture and who to send it to, and you are responsible for following your site's rules and data protection law when you do.</p>
+
+<h2>Google Play</h2>
+<p>Google Play handles downloads and updates under Google's own privacy policy. Google may send us anonymous crash and performance reports, which we use only to fix problems.</p>
+
+<h2>Emails to us</h2>
+<p>If you email us, we use what you send only to answer you. We delete support emails 12 months after the last message.</p>
+
+<h2>Children</h2>
+<p>The app is a work tool for adults. It does not ask for any information about children.</p>
+
+<h2>Your rights</h2>
+<p>We hold nothing from the app about you, because it stays on your phone. For anything you have emailed us, you can ask what we hold, ask us to correct or delete it, or object to how we use it, by emailing <a href="mailto:support@loadersstudios.com?subject=DefectLoop%20privacy">support@loadersstudios.com</a>. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we update it here and change the date at the top.</p>
+</article>
+"""
+page("defectloop/privacy/index.html", "DefectLoop privacy policy - Loaders Studios",
+     "How the DefectLoop app by Loaders Studios Ltd handles data.", DEFECT_PRIVACY)
+
+DEFECT_TERMS = """
+<article class="legal container">
+<h1>DefectLoop: terms of use</h1>
+<p class="updated">Last updated <time datetime="2026-11-30">30 November 2026</time></p>
+
+<h2>Who we are</h2>
+<p>The DefectLoop app is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). Contact us at <a href="mailto:support@loadersstudios.com?subject=DefectLoop">support@loadersstudios.com</a>.</p>
+
+<h2>Using the app</h2>
+<p>The app is free to download. You may use it for your own work, including paid work for your clients. Please do not copy, resell or take apart the app itself.</p>
+
+<h2>Your reports are yours</h2>
+<p>What you record and the reports you make belong to you. You are responsible for what they say, for checking them before you send them, and for who you send them to.</p>
+
+<h2>A record, not a verdict</h2>
+<p>The app records what you saw and said and sorts it into a report. It does not inspect work, and it does not say whether anything meets building regulations, standards or a contract. Those judgements are yours.</p>
+
+<h2>Keep your own copies</h2>
+<p>Everything is kept on your phone only. If you delete the app, lose the phone or it breaks, what was in the app is gone. Share or email the reports you need to keep.</p>
+
+<h2>Keeping it working</h2>
+<p>We work hard to keep the app reliable, but it is provided as it is, and we may change or retire features. Nothing in these terms affects your legal rights as a consumer.</p>
+
+<h2>The law</h2>
+<p>These terms are governed by the law of England and Wales.</p>
+</article>
+"""
+page("defectloop/terms/index.html", "DefectLoop terms of use - Loaders Studios",
+     "Terms of use for the DefectLoop app by Loaders Studios Ltd.", DEFECT_TERMS)
+
 SITE_PRIVACY = """
 <article class="legal container">
 <h1>Website privacy</h1>
