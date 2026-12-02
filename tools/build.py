@@ -89,7 +89,7 @@ def board_row(name, href, tile, line, done, status_html):
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "home.html"), encoding="utf-8") as f:
     home = f.read()
 page("index.html", "Loaders Studios - games and apps worth keeping",
-     "Loaders Studios is an independent app studio in England. Makers of Quizenshi, out now on Google Play.", home,
+     "Loaders Studios is an independent app studio in England. Makers of Quizenshi and HomeHum, out now on Google Play.", home,
      theme="home", scroll=True)
 
 sleep = """
@@ -97,8 +97,8 @@ sleep = """
 <div>
 <h1>HomeHum</h1>
 <p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Real vacuum cleaners, white, pink and brown noise, rain and fans, playing all night with no adverts.</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=HomeHum">Email us</a></div>
-<p style="margin-top:20px;color:var(--text-soft)">Coming to Google Play in December.</p>
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds">Get it on Google Play</a><a class="button button-quiet" href="#faq">Questions answered</a></div>
+<p style="margin-top:20px;color:var(--text-soft)">Free on Google Play in the UK. No adverts, ever.</p>
 </div>
 <div class="shot">Screenshot from the app goes here</div>
 </section>
