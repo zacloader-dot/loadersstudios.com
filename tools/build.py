@@ -57,7 +57,7 @@ def page(path, title, description, body, theme="", scroll=False):
 </main>
 <footer class="site-footer">
 <div class="container">
-<p>Loaders Studios Ltd, registered in England and Wales, company number 17225067. <a href="{CH}">Registered office on Companies House</a></p>
+<p>Loaders Studios Ltd, registered in England and Wales, company number 17225067. Registered office: 27 Old Gloucester Street, London, WC1N 3AX (<a href="{CH}">Companies House</a>).</p>
 <ul>
 <li><a href="/privacy/">Website privacy</a></li>
 <li><a href="mailto:hello@loadersstudios.com">hello@loadersstudios.com</a></li>
@@ -331,7 +331,7 @@ SITE_PRIVACY = """
 <p>If you email us, we use what you send only to answer you, and delete it 12 months after the last message.</p>
 
 <h2>Who we are</h2>
-<p>Loaders Studios Ltd, registered in England and Wales, company number 17225067, ICO registration ZC310438. Email <a href="mailto:hello@loadersstudios.com">hello@loadersstudios.com</a>. You can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
+<p>Loaders Studios Ltd, registered in England and Wales, company number 17225067, registered office 27 Old Gloucester Street, London, WC1N 3AX, ICO registration ZC310438. Email <a href="mailto:hello@loadersstudios.com">hello@loadersstudios.com</a>. You can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
 </article>
 """
 page("privacy/index.html", "Website privacy - Loaders Studios", "Privacy notice for loadersstudios.com.", SITE_PRIVACY)
