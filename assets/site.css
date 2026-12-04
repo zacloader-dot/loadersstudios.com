@@ -45,6 +45,23 @@
 }
 
 /* App pages use their own colours through the same token names. */
+.theme-mabu {
+  --bg: #FFF3E1;
+  --surface: #FFFFFF;
+  --text: #241F1D;
+  --text-soft: #5C504A;
+  --line: #EADBC7;
+  --accent: #FF6B57;
+  --on-accent: #241F1D;
+  --button: #FF6B57;
+  --on-button: #241F1D;
+  --focus: #241F1D;
+}
+.mabu-cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 24px; }
+.mabu-cast figure { margin: 0; background: var(--surface); border: 1.5px solid var(--line); border-radius: 24px; padding: 16px; }
+.mabu-cast img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.mabu-cast figcaption { margin-top: 12px; }
+.mabu-cast figcaption p { color: var(--text-soft); margin-top: 4px; font-size: 0.95rem; }
 .theme-sleep {
   --bg: #0B1B33;
   --surface: #10294B;
