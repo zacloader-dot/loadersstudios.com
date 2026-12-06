@@ -99,7 +99,12 @@ sleep = """
 <div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds">Get it on Google Play</a><a class="button button-quiet" href="#faq">Questions answered</a></div>
 <p style="margin-top:20px;color:var(--text-soft)">Free on Google Play in the UK. No adverts, ever.</p>
 </div>
-<div class="shot">Screenshot from the app goes here</div>
+<img class="shot-img" src="/assets/img/v2/homehum-home.webp" alt="HomeHum's home screen, with vacuum cleaner sounds to pick from" width="787" height="1400">
+</section>
+
+<section class="section container" aria-labelledby="screens-title">
+<div class="section-head"><h2 id="screens-title">Inside the app</h2></div>
+<div class="screens"><figure><img src="/assets/img/v2/homehum-home.webp" alt="HomeHum's home screen with vacuum cleaner and noise sounds" width="787" height="1400" loading="lazy"><figcaption>Pick a sound</figcaption></figure><figure><img src="/assets/img/v2/homehum-night.webp" alt="A sound playing with the sleep timer open" width="787" height="1400" loading="lazy"><figcaption>Set a timer, or let it play all night</figcaption></figure></div>
 </section>
 
 <section class="section container" aria-label="What you get">
@@ -211,7 +216,12 @@ DEFECT = """
 <div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
 <p style="margin-top:20px;color:var(--text-soft)">Coming to Google Play.</p>
 </div>
-<div class="shot">Screenshot from the app goes here</div>
+<img class="shot-img" src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop's list of snags for Block B, Level 2" width="787" height="1400">
+</section>
+
+<section class="section container" aria-labelledby="screens-title">
+<div class="section-head"><h2 id="screens-title">Inside the app</h2></div>
+<div class="screens"><figure><img src="/assets/img/v2/defectloop-list.webp" alt="A list of snags, each with a photo, location and status" width="787" height="1400" loading="lazy"><figcaption>Every snag in one list</figcaption></figure><figure><img src="/assets/img/v2/defectloop-draw.webp" alt="Drawing an arrow on a photo of a snag" width="787" height="1400" loading="lazy"><figcaption>Mark up the photo</figcaption></figure><figure><img src="/assets/img/v2/defectloop-report.webp" alt="The report preview before it is shared as a PDF" width="787" height="1400" loading="lazy"><figcaption>Share the report as a PDF</figcaption></figure></div>
 </section>
 
 <section class="section container" aria-label="What you get">
