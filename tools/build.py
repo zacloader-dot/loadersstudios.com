@@ -23,9 +23,10 @@ PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.ap
 CH = "https://find-and-update.company-information.service.gov.uk/company/17225067"
 
 def page(path, title, description, body, theme="", scroll=False):
-    links = """<li><a href="/#apps">Our apps</a></li>
-    <li><a href="/#news">News</a></li>
-    <li><a href="/#contact">Contact</a></li>"""
+    links = """<li><a href="/studio/">Studio</a></li>
+    <li><a href="/apps/">Apps</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="/contact/">Contact</a></li>"""
     nav = f"""
 <ul class="nav-list nav-wide">{links}</ul>
 <details class="menu">
@@ -88,9 +89,7 @@ def board_row(name, href, tile, line, done, status_html):
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "home.html"), encoding="utf-8") as f:
     home = f.read()
-page("index.html", "Loaders Studios - games and apps worth keeping",
-     "Loaders Studios is an independent app studio in England. Makers of Quizenshi and HomeHum, out now on Google Play.", home,
-     theme="home", scroll=True)
+# The home page is now the v2 film page (tools/v2.py). The old home stays in home.html for reference.
 
 sleep = """
 <section class="app-hero container">
@@ -344,4 +343,6 @@ NOT_FOUND = """
 </section>
 """
 page("404.html", "Page not found - Loaders Studios", "Page not found.", NOT_FOUND)
+import v2
+v2.build(OUT, relink)
 print("built")

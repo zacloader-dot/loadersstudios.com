@@ -1,0 +1,273 @@
+"""Loaders Studios v2 pages: the film home, Studio, Apps, Quizenshi, News and Contact.
+Called from build.py. Every page shares one header, one footer, assets/v2.css and assets/v2.js."""
+import os, html
+
+PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.app"
+PLAY_HOMEHUM = "https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds"
+CH = "https://find-and-update.company-information.service.gov.uk/company/17225067"
+
+NAV = [("/studio/", "Studio"), ("/apps/", "Apps"), ("/news/", "News"), ("/contact/", "Contact")]
+
+
+def page2(build_out, relink, path, title, description, body, current="", header="fade"):
+    def links():
+        return "".join(
+            f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
+    doc = f"""<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(description)}">
+<meta name="theme-color" content="#07081C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top{' always' if header == 'solid' else ''}">
+<div class="wrap">
+<a class="brand" href="/" aria-label="Loaders Studios, home"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Loaders Studios</a>
+<nav aria-label="Main">
+<ul class="nav nav-wide">{links()}</ul>
+<details class="menu"><summary>Menu</summary><ul class="nav">{links()}</ul></details>
+</nav>
+</div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="foot">
+<div class="wrap">
+<div><h2>Say hello.</h2><ul><li><a href="mailto:hello@loadersstudios.com">hello@loadersstudios.com</a></li><li><a href="/privacy/">Website privacy</a></li></ul></div>
+<small>Loaders Studios Ltd, registered in England and Wales, company number 17225067. Registered office: 27 Old Gloucester Street, London, WC1N 3AX (<a href="{CH}">Companies House</a>).</small>
+</div>
+</footer>
+<script src="/assets/v2.js"></script>
+</body>
+</html>
+"""
+    doc = relink(doc, path)
+    full = os.path.join(build_out, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(doc)
+
+
+# ---------- the apps, one door each ----------
+MABUS = "".join(f'<img src="/assets/img/v2/mabu-{n}.webp" alt="{n.title()}">' for n in ["globb", "nubby", "snoodle", "blorp", "chuzzo"])
+DOORS = [
+    ("d-qz", "/quizenshi/", "Live on Google Play", "Quizenshi", "Anime quiz battles. Answer fast, hit hard.", "Enter Quizenshi",
+     '<img class="art" src="/assets/img/neon-rebellion.webp" alt="" loading="lazy">'),
+    ("d-hh", "/sleep-sounds/", "Live on Google Play", "HomeHum", "Real vacuum cleaners, rain, fans and soft noise for sleep. No adverts, ever.", "Enter HomeHum",
+     '<div class="pic"><img src="/assets/img/v2/homehum-home.webp" alt="HomeHum\'s home screen" loading="lazy"></div>'),
+    ("d-dl", "/defectloop/", "Coming to Google Play", "DefectLoop", "Walk the site. Say what you see. A clean snagging report before you leave.", "Enter DefectLoop",
+     '<div class="pic"><img src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop\'s list of snags" loading="lazy"></div>'),
+    ("d-pl", "https://poundsleft.co.uk", "Live on the web", "Pounds Left", "See what is left of your pay, with pension, ISA and mortgage calculators beside it.", "Open Pounds Left",
+     '<span class="big" aria-hidden="true">£ left?</span>'),
+    ("d-mm", "", "Coming soon", "Mabu Mabu", "A fun-facts quiz game for children aged 7 to 10.", "",
+     f'<div class="pic">{MABUS}</div>'),
+]
+
+
+def door(c, href, tag, name, line, go, pic):
+    inner = f'{pic}<span class="tag">{tag}</span><h3>{name}</h3><p>{line}</p>' + (f'<span class="go">{go}</span>' if go else "")
+    if href:
+        return f'<a class="door {c}" href="{href}">{inner}</a>'
+    return f'<div class="door {c}">{inner}</div>'
+
+
+DOORS_HTML = "".join(door(*d) for d in DOORS)
+
+NEWS = [
+    ("2026-12-02", "2 Dec 2026", "HomeHum is out on Google Play", "Our sleep sounds app is live in the UK. Free, with no adverts, ever."),
+    ("2026-11-30", "30 Nov 2026", "Pounds Left is live", "Our take-home pay calculator is out at poundsleft.co.uk, with pension, ISA and mortgage calculators beside it."),
+    ("2026-11-30", "30 Nov 2026", "The snagging app becomes DefectLoop", "Our site snagging app has its name. Photo, voice and a branded PDF before you leave site."),
+    ("2026-11-28", "28 Nov 2026", "Quizenshi is out on Google Play", "Our first game is live in the UK. Free, with no adverts and nothing to buy."),
+    ("2026-11-28", "28 Nov 2026", "loadersstudios.com goes live", "The studio has a home, with a page for each app."),
+    ("2026-11-27", "27 Nov 2026", "The vacuums sound right", "The first vacuum cleaner sounds for our sleep app passed their first listening test."),
+    ("2026-11-27", "27 Nov 2026", "Pounds Left gets its name", "Our take-home pay calculator has a name. Website first, then the app."),
+]
+
+
+def news_list(items):
+    return '<ol class="log">' + "".join(
+        f'<li class="rv"><time datetime="{d}">{nice}</time><div><h3>{h}</h3><p>{p}</p></div></li>' for d, nice, h, p in items) + "</ol>"
+
+
+# ---------- home: the film ----------
+BEATS = [
+    '<h1>Modern was yesterday.</h1><p class="lead">Loaders Studios is an independent studio in England, building apps, games and tools for what comes next.</p>'
+    '<div class="actions"><a class="btn" href="#apps">See what we\'re building</a><a class="btn quiet" href="/studio/">The studio</a></div><p class="hint">Scroll to watch it change.</p>',
+    "<h2>The world is getting its next update.</h2>",
+    "<h2>For the people who build the real world.</h2>",
+    "<h2>Things as they are. Only easier.</h2>",
+    "<h2>For the ones who live in other worlds, and learn something on the way.</h2>",
+    "<h2>For players who make their own worlds.</h2>",
+    "<h2>For small, curious minds.</h2>",
+    "<h2>Rest, sorted.</h2>",
+    "<h2>Loaders Studios.</h2><p class=\"lead\">Loading what comes next.</p>",
+]
+
+HOME = f"""
+<section class="story" id="story" aria-label="Loaders Studios, a short film">
+<div class="screen" aria-hidden="true"><canvas id="cv"></canvas></div>
+<div class="beats">{"".join(f'<div class="beat"><div class="wrap"><div class="txt">{b}</div></div></div>' for b in BEATS)}</div>
+</section>
+
+<section class="shelf" id="apps" aria-labelledby="apps-title">
+<div class="pinned">
+<div class="wrap"><h2 id="apps-title">Pick a door.</h2></div>
+<div class="track" id="track">{DOORS_HTML}</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap split">
+<div class="rv"><h2>Every app gets its own name, look and home.</h2></div>
+<div class="rv"><p class="lead" style="margin-top:0">Games, everyday tools, learning for children and whatever comes next. Built with AI, checked by people, made to last.</p>
+<div class="actions"><a class="btn quiet" href="/studio/">Where we're heading</a></div></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="head"><h2>News</h2><a href="/news/">All news</a></div>
+{news_list(NEWS[:3])}
+</div>
+</section>
+"""
+
+# ---------- studio ----------
+STUDIO = """
+<section class="hero">
+<img class="bg" src="/film/s9.webp" alt="">
+<div class="wrap">
+<h1>Building for the next version of the world.</h1>
+<p class="lead">Loaders Studios Ltd is an independent studio in England. We make games, everyday apps and tools, and we use the newest tools to do it.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="head"><h2>What we make</h2></div>
+<div class="cols">
+<div class="rv"><div class="mark"></div><h3>Games</h3><p>Worlds people want to come back to. Quizenshi, our anime quiz battler, is out now on Google Play.</p></div>
+<div class="rv"><div class="mark"></div><h3>Everyday apps</h3><p>Small apps that do one job really well. HomeHum for sleep and Pounds Left for your pay.</p></div>
+<div class="rv"><div class="mark"></div><h3>Tools for work</h3><p>Software for people who work with their hands. DefectLoop turns a walk round site into a report.</p></div>
+<div class="rv"><div class="mark"></div><h3>Learning</h3><p>Fun that teaches something. Mabu Mabu, a fun-facts game for children, is on the way.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap split">
+<img class="rv" src="/film/s4.webp" alt="A village green at golden hour, with an older man on a video call" loading="lazy">
+<div class="rv">
+<h2>Where we're heading.</h2>
+<p class="lead">A family of apps that each stand on their own, with their own name, look and home on the web. Technology that fits into people's lives, from a London commute to a village green, without asking them to change who they are.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="head"><h2>How we build</h2></div>
+<div class="cards">
+<div class="card rv"><h3>Fair to use</h3><p>Free to start, clear prices and easy to cancel. Never a paywall at the door.</p></div>
+<div class="card rv"><h3>Safe for younger players</h3><p>No adverts in apps made for children, and only the data an app really needs.</p></div>
+<div class="card rv"><h3>Built with AI, checked by people</h3><p>We use the newest tools to build fast, and a person checks every app before it ships.</p></div>
+<div class="card rv"><h3>Made to last</h3><p>Small apps that do one job really well, and keep getting better after launch.</p></div>
+</div>
+<div class="actions"><a class="btn" href="/apps/">See the apps</a><a class="btn quiet" href="/contact/">Work with us</a></div>
+</div>
+</section>
+"""
+
+# ---------- apps ----------
+APPS = f"""
+<section class="hero plain">
+<div class="wrap">
+<h1>Our apps.</h1>
+<p class="lead">Each one has its own name, its own look and its own home. Pick a door.</p>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="wrap doors">{DOORS_HTML}</div>
+</section>
+"""
+
+# ---------- quizenshi ----------
+WORLDS = [("shadow-academy", "Shadow Academy"), ("neon-rebellion", "Neon Rebellion"), ("spirit-kingdom", "Spirit Kingdom")]
+QUIZ = f"""
+<section class="hero">
+<img class="bg" src="/assets/img/neon-rebellion.webp" alt="" style="object-position:50% 30%">
+<div class="wrap">
+<img src="/assets/img/quizenshi-icon.webp" alt="" width="72" height="72" style="border-radius:18px;margin-bottom:24px">
+<h1>Quizenshi</h1>
+<p class="lead">Anime quiz battles. Every right answer powers your hero's next attack.</p>
+<div class="actions"><a class="btn" href="{PLAY_QUIZENSHI}">Get it on Google Play</a></div>
+<p class="hint">Free, with no adverts and nothing to buy in version 1.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="head"><h2>Three worlds. One climb.</h2><p>Fight your way up Shadow Academy, Neon Rebellion and Spirit Kingdom. Each world has its own bosses waiting at the top.</p></div>
+<div class="shots">{"".join(f'<figure class="rv" style="margin:0"><img src="/assets/img/{f}.webp" alt="{n}" loading="lazy"><figcaption class="muted" style="margin-top:12px">{n}</figcaption></figure>' for f, n in WORLDS)}</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap split">
+<div class="rv"><h2>Answer fast. Hit hard.</h2><p class="lead">Every question is checked twice. Answer right and your hero strikes. Keep the streak going to land a special move.</p></div>
+<div class="shots rv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><img src="/assets/img/shot-01-battle.webp" alt="A battle in Quizenshi" loading="lazy"><img src="/assets/img/shot-02-special.webp" alt="A special move in Quizenshi" loading="lazy"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="head"><h2>Questions</h2></div>
+<p class="lead" style="margin-top:0">Help with the game: <a href="mailto:support@loadersstudios.com?subject=Quizenshi">support@loadersstudios.com</a>, with Quizenshi in the subject.</p>
+</div>
+</section>
+"""
+
+# ---------- news ----------
+NEWS_PAGE = f"""
+<section class="hero plain">
+<div class="wrap"><h1>News.</h1><p class="lead">What the studio has shipped, newest first.</p></div>
+</section>
+<section class="band" style="padding-top:0"><div class="wrap">{news_list(NEWS)}</div></section>
+"""
+
+# ---------- contact ----------
+CONTACT = """
+<section class="hero plain">
+<div class="wrap"><h1>Get in touch.</h1><p class="lead">We read every email and answer as soon as we can.</p></div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="wrap cards">
+<div class="card"><h3>Help with an app</h3><p><a href="mailto:support@loadersstudios.com">support@loadersstudios.com</a></p><p>Put the app's name in the subject.</p></div>
+<div class="card"><h3>Press, partners and business</h3><p><a href="mailto:hello@loadersstudios.com">hello@loadersstudios.com</a></p></div>
+</div>
+</section>
+"""
+
+
+def build(out, relink):
+    page2(out, relink, "index.html", "Loaders Studios - building for what comes next",
+          "Loaders Studios is an independent studio in England, building apps, games and tools for what comes next. Makers of Quizenshi, HomeHum and Pounds Left.",
+          HOME)
+    page2(out, relink, "studio/index.html", "The studio - Loaders Studios",
+          "Who Loaders Studios is, what we make and where we're heading.", STUDIO, "/studio/")
+    page2(out, relink, "apps/index.html", "Our apps - Loaders Studios",
+          "Quizenshi, HomeHum, DefectLoop, Pounds Left and Mabu Mabu.", APPS, "/apps/", header="solid")
+    page2(out, relink, "quizenshi/index.html", "Quizenshi: anime quiz battles - Loaders Studios",
+          "Anime quiz battles on Google Play. Free, with no adverts and nothing to buy in version 1.", QUIZ, "/apps/")
+    page2(out, relink, "news/index.html", "News - Loaders Studios",
+          "What Loaders Studios has shipped, newest first.", NEWS_PAGE, "/news/", header="solid")
+    page2(out, relink, "contact/index.html", "Contact - Loaders Studios",
+          "Email Loaders Studios for help with an app, press or business.", CONTACT, "/contact/", header="solid")
