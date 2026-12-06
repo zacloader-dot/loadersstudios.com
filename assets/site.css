@@ -21,6 +21,7 @@
   --paper: #F7F6F2;
   --line: #E3E2DA;
   --track: #E6E8F2;
+  --shadow-shot: rgba(16, 20, 58, .25);
   --on-dark-soft: #C9D3FF;
 
   --tile-quizenshi: #2B1B5E;
@@ -225,3 +226,10 @@ a:hover { color: var(--text-soft); }
 .tile-pounds { background: var(--tile-pounds); }
 .tile-site { background: var(--tile-site); }
 .board .app-row:not(:first-child) .stage-labels { display: none; }
+
+/* real app screenshots on the app pages */
+.shot-img { justify-self: center; width: 100%; max-width: 280px; height: auto; border-radius: 28px; box-shadow: 0 24px 60px var(--shadow-shot); }
+.screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 260px)); gap: 28px; justify-content: start; }
+.screens figure { margin: 0; }
+.screens img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 16px 40px var(--shadow-shot); }
+.screens figcaption { margin-top: 12px; color: var(--text-soft); }
