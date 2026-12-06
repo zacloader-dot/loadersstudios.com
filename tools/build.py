@@ -19,6 +19,13 @@ def relink(doc, path):
             target += "index.html"
         return f'{attr}="{prefix}{target}{frag}"'
     return re.sub(r'(href|src)="(/[^"]*)"', fix, doc)
+
+import hashlib
+def ver(rel):
+    """Short content hash of an asset, added as ?v= so browsers always fetch the version that matches the page."""
+    full = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", rel.lstrip("/"))
+    with open(full, "rb") as fh:
+        return rel + "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
 PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.app"
 CH = "https://find-and-update.company-information.service.gov.uk/company/17225067"
 
@@ -33,6 +40,8 @@ def page(path, title, description, body, theme="", scroll=False):
   <summary>Menu</summary>
   <ul class="nav-list">{links}</ul>
 </details>"""
+    scroll_css = f'<link rel="stylesheet" href="{ver('/assets/scroll.css')}">' if scroll else ""
+    scroll_js = f'<script src="{ver('/assets/scroll.js')}"></script>' if scroll else ""
     doc = f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -42,8 +51,8 @@ def page(path, title, description, body, theme="", scroll=False):
 <meta name="description" content="{html.escape(description)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-{'<link rel="stylesheet" href="/assets/scroll.css">' if scroll else ""}
+<link rel="stylesheet" href="{ver('/assets/site.css')}">
+{scroll_css}
 </head>
 <body class="{theme}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -65,8 +74,8 @@ def page(path, title, description, body, theme="", scroll=False):
 </ul>
 </div>
 </footer>
-<script src="/assets/menu.js" defer></script>
-{'<script src="/assets/scroll.js"></script>' if scroll else ""}
+<script src="{ver('/assets/menu.js')}" defer></script>
+{scroll_js}
 </body>
 </html>
 """
@@ -354,5 +363,5 @@ NOT_FOUND = """
 """
 page("404.html", "Page not found - Loaders Studios", "Page not found.", NOT_FOUND)
 import v2
-v2.build(OUT, relink)
+v2.build(OUT, relink, ver)
 print("built")

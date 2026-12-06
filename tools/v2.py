@@ -9,6 +9,9 @@ CH = "https://find-and-update.company-information.service.gov.uk/company/1722506
 NAV = [("/studio/", "Studio"), ("/apps/", "Apps"), ("/news/", "News"), ("/contact/", "Contact")]
 
 
+VER = lambda rel: rel
+
+
 def page2(build_out, relink, path, title, description, body, current="", header="fade"):
     def links():
         return "".join(
@@ -23,7 +26,7 @@ def page2(build_out, relink, path, title, description, body, current="", header=
 <meta name="theme-color" content="#07081C">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/v2.css">
+<link rel="stylesheet" href="{VER('/assets/v2.css')}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +48,7 @@ def page2(build_out, relink, path, title, description, body, current="", header=
 <small>Loaders Studios Ltd, registered in England and Wales, company number 17225067. Registered office: 27 Old Gloucester Street, London, WC1N 3AX (<a href="{CH}">Companies House</a>).</small>
 </div>
 </footer>
-<script src="/assets/v2.js"></script>
+<script src="{VER('/assets/v2.js')}"></script>
 </body>
 </html>
 """
@@ -99,7 +102,7 @@ def news_list(items):
 
 # ---------- home: the film ----------
 BEATS = [
-    '<h1>Modern was yesterday.</h1><p class="lead">Loaders Studios is an independent studio in England, building apps, games and tools for what comes next.</p>'
+    '<h1 class="film-h1">Modern was yesterday.</h1><p class="lead">Loaders Studios is an independent studio in England, building apps, games and tools for what comes next.</p>'
     '<div class="actions"><a class="btn" href="#apps">See what we\'re building</a><a class="btn quiet" href="/studio/">The studio</a></div><p class="hint">Scroll to watch it change.</p>',
     "<h2>The world is getting its next update.</h2>",
     "<h2>For the people who build the real world.</h2>",
@@ -257,7 +260,9 @@ CONTACT = """
 """
 
 
-def build(out, relink):
+def build(out, relink, ver=None):
+    global VER
+    if ver: VER = ver
     page2(out, relink, "index.html", "Loaders Studios - building for what comes next",
           "Loaders Studios is an independent studio in England, building apps, games and tools for what comes next. Makers of Quizenshi, HomeHum and Pounds Left.",
           HOME)

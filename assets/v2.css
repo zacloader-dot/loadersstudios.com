@@ -75,7 +75,8 @@ img { max-width: 100%; display: block; }
 .beats { position: relative; margin-top: -100vh; margin-top: -100svh; z-index: 2; }
 .beat { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
 .beat .wrap { width: 100%; }
-.beat .txt { max-width: min(560px, 48%); }
+.beat .txt { max-width: min(720px, 56%); }
+.film-h1 { font-size: clamp(40px, 5vw, 76px); }
 .beat h1, .beat h2 { text-shadow: 0 2px 24px var(--shade); }
 .beat p { color: var(--ink); text-shadow: 0 1px 12px var(--shade); }
 .hint { margin-top: 26px; color: var(--soft); font-size: 15px; }
@@ -109,6 +110,7 @@ img { max-width: 100%; display: block; }
 .door > .pic img { height: 100%; width: auto; border-radius: 16px; object-fit: contain; }
 .door .tag { font-size: 15px; color: var(--soft); }
 .door h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 800; margin-top: 6px; }
+.doors .door h3 { font-size: clamp(26px, 2.2vw, 32px); }
 .door p { margin-top: 8px; max-width: 34ch; }
 .door .go { margin-top: 16px; font-weight: 600; }
 .d-qz { background: var(--qz); } .d-hh { background: var(--hh); } .d-dl { background: var(--dl); } .d-pl { background: var(--pl); }
