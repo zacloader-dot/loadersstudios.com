@@ -24,6 +24,16 @@ def page2(build_out, relink, path, title, description, body, current="", header=
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <meta name="theme-color" content="#07081C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loaders Studios">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="https://loadersstudios.com/{path.replace('index.html', '')}">
+<meta property="og:image" content="https://loadersstudios.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loaders Studios: a London street at dawn, with the Load Bar logo">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{VER('/assets/v2.css')}">
@@ -60,14 +70,16 @@ def page2(build_out, relink, path, title, description, body, current="", header=
 
 
 # ---------- the apps, one door each ----------
-MABUS = "".join(f'<img src="/assets/img/v2/mabu-{n}.webp" alt="{n.title()}">' for n in ["globb", "nubby", "snoodle", "blorp", "chuzzo"])
+MABU_ALT = {"globb": "Globb, a red one-eyed Mabu", "nubby": "Nubby, a yellow bunny-eared Mabu", "snoodle": "Snoodle, a green snail Mabu",
+            "blorp": "Blorp, a blue jellyfish Mabu", "chuzzo": "Chuzzo, a purple fluffy Mabu"}
+MABUS = "".join(f'<img src="/assets/img/v2/mabu-{n}.webp" alt="{a}">' for n, a in MABU_ALT.items())
 DOORS = [
     ("d-qz", "/quizenshi/", "Live on Google Play", "Quizenshi", "Anime quiz battles. Answer fast, hit hard.", "Enter Quizenshi",
      '<img class="art" src="/assets/img/neon-rebellion.webp" alt="" loading="lazy">'),
     ("d-hh", "/sleep-sounds/", "Live on Google Play", "HomeHum", "Real vacuum cleaners, rain, fans and soft noise for sleep. No adverts, ever.", "Enter HomeHum",
-     '<div class="pic"><img src="/assets/img/v2/homehum-home.webp" alt="HomeHum\'s home screen" loading="lazy"></div>'),
+     '<div class="pic"><img src="/assets/img/v2/homehum-home.webp" alt="HomeHum\'s home screen, with vacuum cleaner sounds to pick from" loading="lazy"></div>'),
     ("d-dl", "/defectloop/", "Coming to Google Play", "DefectLoop", "Walk the site. Say what you see. A clean snagging report before you leave.", "Enter DefectLoop",
-     '<div class="pic"><img src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop\'s list of snags" loading="lazy"></div>'),
+     '<div class="pic"><img src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop\'s list of snags, each with a photo and a status" loading="lazy"></div>'),
     ("d-pl", "https://poundsleft.co.uk", "Live on the web", "Pounds Left", "See what is left of your pay, with pension, ISA and mortgage calculators beside it.", "Open Pounds Left",
      '<span class="big" aria-hidden="true">£ left?</span>'),
     ("d-mm", "", "Coming soon", "Mabu Mabu", "A fun-facts quiz game for children aged 7 to 10.", "",
@@ -203,12 +215,14 @@ APPS = f"""
 """
 
 # ---------- quizenshi ----------
-WORLDS = [("shadow-academy", "Shadow Academy"), ("neon-rebellion", "Neon Rebellion"), ("spirit-kingdom", "Spirit Kingdom")]
+WORLDS = [("shadow-academy", "Shadow Academy", "Shadow Academy: a winding stone staircase up to a gothic castle under a purple moon"),
+          ("neon-rebellion", "Neon Rebellion", "Neon Rebellion: a glowing pink and blue staircase up to a neon city"),
+          ("spirit-kingdom", "Spirit Kingdom", "Spirit Kingdom: lantern-lit stairs and red gates climbing to a shrine under a red moon")]
 QUIZ = f"""
 <section class="hero">
 <img class="bg" src="/assets/img/neon-rebellion.webp" alt="" style="object-position:50% 30%">
 <div class="wrap">
-<img src="/assets/img/quizenshi-icon.webp" alt="" width="72" height="72" style="border-radius:18px;margin-bottom:24px">
+<img src="/assets/img/quizenshi-icon.webp" alt="Quizenshi app icon" width="72" height="72" style="border-radius:18px;margin-bottom:24px">
 <h1>Quizenshi</h1>
 <p class="lead">Anime quiz battles. Every right answer powers your hero's next attack.</p>
 <div class="actions"><a class="btn" href="{PLAY_QUIZENSHI}">Get it on Google Play</a></div>
@@ -219,7 +233,7 @@ QUIZ = f"""
 <section class="band">
 <div class="wrap">
 <div class="head"><h2>Three worlds. One climb.</h2><p>Fight your way up Shadow Academy, Neon Rebellion and Spirit Kingdom. Each world has its own bosses waiting at the top.</p></div>
-<div class="shots">{"".join(f'<figure class="rv" style="margin:0"><img src="/assets/img/{f}.webp" alt="{n}" loading="lazy"><figcaption class="muted" style="margin-top:12px">{n}</figcaption></figure>' for f, n in WORLDS)}</div>
+<div class="shots">{"".join(f'<figure class="rv" style="margin:0"><img src="/assets/img/{f}.webp" alt="{alt}" loading="lazy"><figcaption class="muted" style="margin-top:12px">{n}</figcaption></figure>' for f, n, alt in WORLDS)}</div>
 </div>
 </section>
 
@@ -234,6 +248,7 @@ QUIZ = f"""
 <div class="wrap">
 <div class="head"><h2>Questions</h2></div>
 <p class="lead" style="margin-top:0">Help with the game: <a href="mailto:support@loadersstudios.com?subject=Quizenshi">support@loadersstudios.com</a>, with Quizenshi in the subject.</p>
+<p class="lead">How the game handles your data: <a href="https://quizenshi.com/privacy/">Quizenshi privacy policy</a>. Our site, game rules and help: <a href="https://quizenshi.com/">quizenshi.com</a>.</p>
 </div>
 </section>
 """
