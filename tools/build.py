@@ -29,7 +29,7 @@ def ver(rel):
 PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.app"
 CH = "https://find-and-update.company-information.service.gov.uk/company/17225067"
 
-def page(path, title, description, body, theme="", scroll=False):
+def page(path, title, description, body, theme="", scroll=False, head_extra=""):
     links = """<li><a href="/studio/">Studio</a></li>
     <li><a href="/apps/">Apps</a></li>
     <li><a href="/news/">News</a></li>
@@ -63,7 +63,7 @@ def page(path, title, description, body, theme="", scroll=False):
 <link rel="preload" href="/assets/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{ver('/assets/site.css')}">
 {scroll_css}
-</head>
+{head_extra}</head>
 <body class="{theme}">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -140,6 +140,9 @@ sleep = """
 <details><summary>Does it keep playing with the screen off?</summary><p>Yes. It plays until you stop it or the timer ends.</p></details>
 <details><summary>Is it really free?</summary><p>Yes. The 16 free sounds stay free. A membership with extra sounds and bigger mixes comes later, and is optional.</p></details>
 <details><summary>Does it need the internet?</summary><p>No. Every sound is in the app, so it works on a plane, in a tent or with the wifi off.</p></details>
+<details><summary>Which vacuum sounds are there?</summary><p>Four, recorded from real machines: a big cylinder vacuum, the same vacuum in use, an old upright, and a vacuum heard from the next room. Each is a long recording blended so it never clicks or jumps.</p></details>
+<details><summary>Can I use it near a baby?</summary><p>Many parents do. Put the phone across the room, never in or on the cot, and keep the volume low. The app shows the same tip.</p></details>
+<details><summary>What is the difference between white, pink and brown noise?</summary><p>White noise is bright and hissy, pink is softer, and brown is deep and rumbly, a bit like a distant waterfall. Try each for a minute and keep the one you like.</p></details>
 <details><summary>How do I get help?</summary><p>Email <a href="mailto:support@loadersstudios.com?subject=HomeHum">support@loadersstudios.com</a> with the app's name in the subject.</p></details>
 </div>
 </section>
@@ -149,8 +152,20 @@ sleep = """
 <p><a href="/sleep-sounds/privacy/">Privacy policy</a> and <a href="/sleep-sounds/terms/">terms of use</a> for the app.</p>
 </section>
 """
-page("sleep-sounds/index.html", "HomeHum: Sleep Sounds - Loaders Studios",
-     "Calm sounds for sleep with real vacuum cleaners, white, pink and brown noise, rain and fans. No adverts.", sleep, "theme-sleep")
+SLEEP_LD = """<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"MobileApplication","name":"HomeHum: Vacuum & White Noise","operatingSystem":"Android","applicationCategory":"HealthApplication","url":"https://loadersstudios.com/sleep-sounds/","installUrl":"https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Loaders Studios Ltd","url":"https://loadersstudios.com/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does it keep playing with the screen off?","acceptedAnswer":{"@type":"Answer","text":"Yes. It plays until you stop it or the timer ends."}},
+{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 16 free sounds stay free. A membership with extra sounds and bigger mixes comes later, and is optional."}},
+{"@type":"Question","name":"Which vacuum sounds are there?","acceptedAnswer":{"@type":"Answer","text":"Four, recorded from real machines: a big cylinder vacuum, the same vacuum in use, an old upright, and a vacuum heard from the next room."}},
+{"@type":"Question","name":"Can I use it near a baby?","acceptedAnswer":{"@type":"Answer","text":"Many parents do. Put the phone across the room, never in or on the cot, and keep the volume low."}},
+{"@type":"Question","name":"Does it need the internet?","acceptedAnswer":{"@type":"Answer","text":"No. Every sound is in the app, so it works with the wifi off."}}
+]}]}
+</script>
+"""
+page("sleep-sounds/index.html", "HomeHum: Vacuum & White Noise - Loaders Studios",
+     "Vacuum cleaner sounds, white, pink and brown noise, fans and rain for sleep, playing all night with the screen off. Free, no adverts, no account.", sleep, "theme-sleep", head_extra=SLEEP_LD)
 
 SLEEP_PRIVACY = """
 <article class="legal container">
