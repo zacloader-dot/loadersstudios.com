@@ -6,7 +6,7 @@ PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.ap
 PLAY_HOMEHUM = "https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds"
 CH = "https://find-and-update.company-information.service.gov.uk/company/17225067"
 
-NAV = [("/studio/", "Studio"), ("/apps/", "Apps"), ("/news/", "News"), ("/contact/", "Contact")]
+NAV = [("/studio/", "Studio"), ("/apps/", "Apps"), ("/for-business/", "For business"), ("/news/", "News"), ("/contact/", "Contact")]
 
 
 VER = lambda rel: rel
@@ -143,7 +143,7 @@ HOME = f"""
 <div class="wrap split">
 <div class="rv"><h2>Every app gets its own name, look and home.</h2></div>
 <div class="rv"><p class="lead" style="margin-top:0">Games, everyday tools, learning for children and whatever comes next. Built with AI, checked by people, made to last.</p>
-<div class="actions"><a class="btn quiet" href="/studio/">Where we're heading</a></div></div>
+<div class="actions"><a class="btn quiet" href="/studio/">Where we're heading</a><a class="btn quiet" href="/for-business/">Software for your business</a></div></div>
 </div>
 </section>
 
@@ -173,6 +173,7 @@ STUDIO = """
 <div class="rv"><div class="mark"></div><h3>Everyday apps</h3><p>Small apps that do one job really well. HomeHum for sleep and Pounds Left for your pay.</p></div>
 <div class="rv"><div class="mark"></div><h3>Tools for work</h3><p>Software for people who work with their hands. DefectLoop turns a walk round site into a report.</p></div>
 <div class="rv"><div class="mark"></div><h3>Learning</h3><p>Fun that teaches something. Mabu Mabu, a fun-facts game for children, is on the way.</p></div>
+<div class="rv"><div class="mark"></div><h3>Software for businesses</h3><p>Booking systems, branded apps and websites, built to fit how a business already works. <a href="/for-business/">See what we build</a>.</p></div>
 </div>
 </div>
 </section>
@@ -253,6 +254,85 @@ QUIZ = f"""
 </section>
 """
 
+# ---------- for business: bespoke software and websites ----------
+BIZ_MAIL = "mailto:hello@loadersstudios.com?subject=Software%20for%20my%20business"
+
+# Case studies. Leave this empty until a client's product is live AND the client has agreed to be named.
+# The "Our work" section only appears on the page once there is at least one entry. Each entry:
+# {"name": "Client name", "line": "One line on what we built",
+#  "body": "Two or three sentences: the problem, what we built, what changed. Real results only.",
+#  "img": "/assets/img/v2/<file>.webp", "alt": "What the picture shows", "href": "https://client-site"}
+CASE_STUDIES = []
+
+
+def case_studies():
+    if not CASE_STUDIES:
+        return ""
+    rows = "".join(
+        f'''<div class="wrap split case">
+<img class="rv" src="{c["img"]}" alt="{html.escape(c["alt"])}" loading="lazy">
+<div class="rv"><h3>{html.escape(c["name"])}</h3><p class="lead" style="margin-top:12px">{html.escape(c["line"])}</p><p class="case-body">{html.escape(c["body"])}</p>
+<div class="actions"><a class="btn quiet" href="{c["href"]}">Visit {html.escape(c["name"])}</a></div></div>
+</div>''' for c in CASE_STUDIES)
+    return f'''<section class="band" id="work" aria-labelledby="work-title">
+<div class="wrap"><div class="head"><h2 id="work-title">Our work</h2></div></div>
+{rows}
+</section>'''
+
+
+BIZ_FAQ = [
+    ("How much does it cost?", "It depends on what you need. Branded apps on our platform are a monthly licence, so there is no big bill up front. Tell us about your business and we'll give you a clear price."),
+    ("Do you work with small businesses?", "Yes. We build for small teams who need software that fits them, not the other way round."),
+    ("What happens after it goes live?", "For apps on our platform, we host them, keep them up to date and fix anything that breaks, as part of the monthly licence."),
+    ("Can you build just a website?", "Yes. We build websites on their own, or with booking and payments built in."),
+]
+
+
+def biz():
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in BIZ_FAQ)
+    return f'''
+<section class="hero">
+<img class="bg" src="/film/s3.webp" alt="">
+<div class="wrap">
+<h1>Software that fits your business.</h1>
+<p class="lead">We build booking systems, job management apps and websites for businesses, shaped around how you already work.</p>
+<div class="actions"><a class="btn" href="{BIZ_MAIL}">Tell us what you need</a><a class="btn quiet" href="#build">What we build</a></div>
+</div>
+</section>
+
+<section class="band" id="build" aria-labelledby="build-title">
+<div class="wrap">
+<div class="head"><h2 id="build-title">What we build</h2></div>
+<div class="cols">
+<div class="rv"><div class="mark"></div><h3>Booking and jobs</h3><p>Customers book online, jobs go to the right person, and you see the whole day in one place.</p></div>
+<div class="rv"><div class="mark"></div><h3>Your own branded app</h3><p>An app with your name and colours, on a platform we run and keep improving.</p></div>
+<div class="rv"><div class="mark"></div><h3>Websites</h3><p>Fast, clear sites that win work, with booking built in if you want it.</p></div>
+<div class="rv"><div class="mark"></div><h3>Tools for one hard job</h3><p>Software for a task that eats your week. <a href="/defectloop/">DefectLoop</a> turns a walk round site into a report.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="how-title">
+<div class="wrap">
+<div class="head"><h2 id="how-title">How it works</h2></div>
+<div class="cards">
+<div class="card rv"><h3>We listen</h3><p>A call about how your business runs today, and where the time goes.</p></div>
+<div class="card rv"><h3>We build</h3><p>You see working screens early and often, and tell us what to change.</p></div>
+<div class="card rv"><h3>We keep it running</h3><p>We host it, update it and support it, so it never goes stale.</p></div>
+</div>
+</div>
+</section>
+{case_studies()}
+<section class="band" id="faq" aria-labelledby="faq-title">
+<div class="wrap">
+<div class="head"><h2 id="faq-title">Questions</h2></div>
+<div class="faq">{faq}</div>
+<div class="actions"><a class="btn" href="{BIZ_MAIL}">Tell us what you need</a><a class="btn quiet" href="/contact/">Other ways to reach us</a></div>
+</div>
+</section>
+'''
+
+
 # ---------- news ----------
 NEWS_PAGE = f"""
 <section class="hero plain">
@@ -269,6 +349,7 @@ CONTACT = """
 <section class="band" style="padding-top:0">
 <div class="wrap cards">
 <div class="card"><h3>Help with an app</h3><p><a href="mailto:support@loadersstudios.com">support@loadersstudios.com</a></p><p>Put the app's name in the subject.</p></div>
+<div class="card"><h3>Software or a website for your business</h3><p><a href="mailto:hello@loadersstudios.com?subject=Software%20for%20my%20business">hello@loadersstudios.com</a></p><p>Tell us what your business does and what slows it down. <a href="/for-business/">What we build</a>.</p></div>
 <div class="card"><h3>Press, partners and business</h3><p><a href="mailto:hello@loadersstudios.com">hello@loadersstudios.com</a></p></div>
 </div>
 </section>
@@ -287,6 +368,8 @@ def build(out, relink, ver=None):
           "Quizenshi, HomeHum, DefectLoop, Pounds Left and Mabu Mabu.", APPS, "/apps/", header="solid")
     page2(out, relink, "quizenshi/index.html", "Quizenshi: anime quiz battles - Loaders Studios",
           "Anime quiz battles on Google Play. Free, with no adverts and nothing to buy in version 1.", QUIZ, "/apps/")
+    page2(out, relink, "for-business/index.html", "Software and websites for your business - Loaders Studios",
+          "Loaders Studios builds booking systems, job management apps, branded apps and websites for businesses.", biz(), "/for-business/")
     page2(out, relink, "news/index.html", "News - Loaders Studios",
           "What Loaders Studios has shipped, newest first.", NEWS_PAGE, "/news/", header="solid")
     page2(out, relink, "contact/index.html", "Contact - Loaders Studios",

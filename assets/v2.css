@@ -147,6 +147,14 @@ img { max-width: 100%; display: block; }
 .shots img { border-radius: 22px; }
 @media (max-width: 600px) { .shots { grid-template-columns: minmax(0, 1fr); max-width: 320px; margin: 0 auto; } }
 
+/* questions and case studies */
+.faq { display: grid; gap: 12px; max-width: 820px; }
+.faq details { background: var(--bg-2); border-radius: 18px; padding: 4px 24px; }
+.faq summary { cursor: pointer; font-weight: 600; min-height: 56px; display: flex; align-items: center; }
+.faq details p { color: var(--soft); padding-bottom: 20px; max-width: 62ch; }
+.case + .case { margin-top: 72px; }
+.case-body { color: var(--soft); margin-top: 16px; max-width: 52ch; }
+
 /* footer */
 .foot { border-top: 1px solid var(--line); padding: 72px 0 56px; }
 .foot .wrap { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
