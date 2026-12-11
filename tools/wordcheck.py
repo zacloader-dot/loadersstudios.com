@@ -3,7 +3,7 @@
 import sys
 from playwright.sync_api import sync_playwright
 BASE=sys.argv[1]
-PAGES=['/','/studio/','/apps/','/quizenshi/','/news/','/contact/','/sleep-sounds/','/defectloop/','/privacy/','/sleep-sounds/privacy/','/defectloop/terms/']
+PAGES=['/','/studio/','/apps/','/quizenshi/','/news/','/contact/','/for-business/','/sleep-sounds/','/defectloop/','/privacy/','/sleep-sounds/privacy/','/defectloop/terms/']
 SIZES=[(1920,1080),(1664,900),(1536,864),(1440,900),(1366,768),(1280,800),(1024,768),(900,1000),(768,1024),(701,900),(600,900),(430,932),(390,844),(360,740),(320,640)]
 JS="""() => {
  const bad=[];
