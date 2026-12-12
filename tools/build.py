@@ -1,6 +1,7 @@
 """Builds the static loadersstudios.com site into ../site. Run: python3 build.py"""
 import os, html
 import re, sys
+import v2
 PREVIEW = "--preview" in sys.argv
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_preview" if PREVIEW else "")
 
@@ -29,7 +30,17 @@ def ver(rel):
 PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.app"
 CH = "https://find-and-update.company-information.service.gov.uk/company/17225067"
 
-def page(path, title, description, body, theme="", scroll=False, head_extra=""):
+v2.VER = ver
+
+
+def page(path, title, description, body, head_extra=""):
+    # Legal articles pass through unchanged. The 404 keeps its original template.
+    if path != "404.html":
+        legal = path.endswith(("privacy/index.html", "terms/index.html"))
+        return v2.page2(OUT, relink, path, title, description, body,
+                        header="solid" if legal else "fade", head_extra=head_extra)
+
+    theme, scroll = "", False
     links = """<li><a href="/studio/">Studio</a></li>
     <li><a href="/apps/">Apps</a></li>
     <li><a href="/news/">News</a></li>
@@ -111,31 +122,31 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "home.html"),
 # The home page is now the v2 film page (tools/v2.py). The old home stays in home.html for reference.
 
 sleep = """
-<section class="app-hero container">
-<div>
+<section class="hero">
+<img class="bg" fetchpriority="high" src="/film/s8.webp" alt="">
+<div class="wrap">
 <h1>HomeHum</h1>
-<p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Real vacuum cleaners, white, pink and brown noise, rain and fans, playing all night with no adverts.</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds">Get it on Google Play</a><a class="button button-quiet" href="#faq">Questions answered</a></div>
-<p style="margin-top:20px;color:var(--text-soft)">Free on Google Play in the UK. No adverts, ever.</p>
+<p class="lead">Real vacuum cleaners, white, pink and brown noise, rain and fans, playing all night with no adverts.</p>
+<div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds">Get it on Google Play</a><a class="btn quiet" href="#faq">Questions answered</a></div>
+<p class="note">Free on Google Play in the UK. No adverts, ever.</p>
 </div>
-<img class="shot-img" src="/assets/img/v2/homehum-home.webp" alt="HomeHum's home screen, with vacuum cleaner sounds to pick from" width="787" height="1400">
 </section>
 
-<section class="section container" aria-labelledby="screens-title">
-<div class="section-head"><h2 id="screens-title">Inside the app</h2></div>
+<section class="band wrap" aria-labelledby="screens-title">
+<div class="head"><h2 id="screens-title">Inside the app</h2></div>
 <div class="screens"><figure><img src="/assets/img/v2/homehum-home.webp" alt="HomeHum's home screen with vacuum cleaner and noise sounds" width="787" height="1400" loading="lazy"><figcaption>Pick a sound</figcaption></figure><figure><img src="/assets/img/v2/homehum-night.webp" alt="A sound playing with the sleep timer open" width="787" height="1400" loading="lazy"><figcaption>Set a timer, or let it play all night</figcaption></figure></div>
 </section>
 
-<section class="section container" aria-label="What you get">
-<div class="features">
-<div><h2 style="font-size:1.3rem">16 sounds free for good</h2><p>Four vacuum cleaners, four noise colours, fans, rain, the sea and more. Nothing free is ever taken away.</p></div>
-<div><h2 style="font-size:1.3rem">Plays all night</h2><p>No gaps and no clicks when the sound loops. Add a timer and a slow fade if you want one.</p></div>
-<div><h2 style="font-size:1.3rem">Nothing to sign up to</h2><p>No account and no adverts. It works with no internet, and your mixes stay on your phone.</p></div>
+<section class="band wrap" aria-label="What you get">
+<div class="benefits">
+<div><h2>16 sounds free for good</h2><p>Four vacuum cleaners, four noise colours, fans, rain, the sea and more. Nothing free is ever taken away.</p></div>
+<div><h2>Plays all night</h2><p>No gaps and no clicks when the sound loops. Add a timer and a slow fade if you want one.</p></div>
+<div><h2>Nothing to sign up to</h2><p>No account and no adverts. It works with no internet, and your mixes stay on your phone.</p></div>
 </div>
 </section>
 
-<section class="section container" id="faq" aria-labelledby="faq-title">
-<div class="section-head"><h2 id="faq-title">Questions</h2></div>
+<section class="band wrap" id="faq" aria-labelledby="faq-title">
+<div class="head"><h2 id="faq-title">Questions</h2></div>
 <div class="faq">
 <details><summary>Does it keep playing with the screen off?</summary><p>Yes. It plays until you stop it or the timer ends.</p></details>
 <details><summary>Is it really free?</summary><p>Yes. The 16 free sounds stay free. A membership with extra sounds and bigger mixes comes later, and is optional.</p></details>
@@ -147,8 +158,8 @@ sleep = """
 </div>
 </section>
 
-<section class="section container" aria-labelledby="legal-title">
-<div class="section-head"><h2 id="legal-title">Privacy and terms</h2></div>
+<section class="band wrap" aria-labelledby="legal-title">
+<div class="head"><h2 id="legal-title">Privacy and terms</h2></div>
 <p><a href="/sleep-sounds/privacy/">Privacy policy</a> and <a href="/sleep-sounds/terms/">terms of use</a> for the app.</p>
 </section>
 """
@@ -165,7 +176,7 @@ SLEEP_LD = """<script type="application/ld+json">
 </script>
 """
 page("sleep-sounds/index.html", "HomeHum: Vacuum & White Noise - Loaders Studios",
-     "Vacuum cleaner sounds, white, pink and brown noise, fans and rain for sleep, playing all night with the screen off. Free, no adverts, no account.", sleep, "theme-sleep", head_extra=SLEEP_LD)
+     "Vacuum cleaner sounds, white, pink and brown noise, fans and rain for sleep, playing all night with the screen off. Free, no adverts, no account.", sleep, head_extra=SLEEP_LD)
 
 SLEEP_PRIVACY = """
 <article class="legal container">
@@ -206,7 +217,7 @@ SLEEP_PRIVACY = """
 </article>
 """
 page("sleep-sounds/privacy/index.html", "HomeHum privacy policy - Loaders Studios",
-     "How the HomeHum app by Loaders Studios Ltd handles data.", SLEEP_PRIVACY, "theme-sleep")
+     "How the HomeHum app by Loaders Studios Ltd handles data.", SLEEP_PRIVACY)
 
 SLEEP_TERMS = """
 <article class="legal container">
@@ -240,40 +251,40 @@ SLEEP_TERMS = """
 </article>
 """
 page("sleep-sounds/terms/index.html", "HomeHum terms of use - Loaders Studios",
-     "Terms of use for the HomeHum app by Loaders Studios Ltd.", SLEEP_TERMS, "theme-sleep")
+     "Terms of use for the HomeHum app by Loaders Studios Ltd.", SLEEP_TERMS)
 
 DEFECT = """
-<section class="app-hero container">
-<div>
+<section class="hero">
+<img class="bg" fetchpriority="high" src="/film/s3.webp" alt="">
+<div class="wrap">
 <h1>DefectLoop</h1>
-<p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Snagging and site reports from your phone. Take the photo, say what is wrong, and send a branded PDF before you leave site.</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
-<p style="margin-top:20px;color:var(--text-soft)">For site managers, contractors and anyone who signs off building work.</p>
-<p style="margin-top:8px;color:var(--text-soft)">Coming to Google Play. <a href="mailto:hello@loadersstudios.com?subject=Tell%20me%20when%20DefectLoop%20is%20out">Email us to hear when it's out</a> (hello@loadersstudios.com).</p>
+<p class="lead">Snagging and site reports from your phone. Take the photo, say what is wrong, and send a branded PDF before you leave site.</p>
+<div class="actions"><a class="btn" href="#faq">Questions answered</a><a class="btn quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
+<p class="note">For site managers, contractors and anyone who signs off building work.</p>
+<p class="note">Coming to Google Play. <a href="mailto:hello@loadersstudios.com?subject=Tell%20me%20when%20DefectLoop%20is%20out">Email us to hear when it's out</a> (hello@loadersstudios.com).</p>
 </div>
-<img class="shot-img" src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop's list of snags for Block B, Level 2" width="787" height="1400">
 </section>
 
-<section class="section container" aria-labelledby="screens-title">
-<div class="section-head"><h2 id="screens-title">Inside the app</h2></div>
+<section class="band wrap" aria-labelledby="screens-title">
+<div class="head"><h2 id="screens-title">Inside the app</h2></div>
 <div class="screens"><figure><img src="/assets/img/v2/defectloop-list.webp" alt="A list of snags, each with a photo, location and status" width="787" height="1400" loading="lazy"><figcaption>Every snag in one list</figcaption></figure><figure><img src="/assets/img/v2/defectloop-draw.webp" alt="Drawing an arrow on a photo of a snag" width="787" height="1400" loading="lazy"><figcaption>Mark up the photo</figcaption></figure><figure><img src="/assets/img/v2/defectloop-report.webp" alt="The report preview before it is shared as a PDF" width="787" height="1400" loading="lazy"><figcaption>Share the report as a PDF</figcaption></figure></div>
 </section>
 
-<section class="section container" aria-labelledby="who-title">
-<div class="section-head"><h2 id="who-title">Who's behind it</h2></div>
-<p style="max-width:60ch;color:var(--text-soft);font-size:1.1rem">DefectLoop is made by Loaders Studios, founded by Zac Loader. Zac has spent his career in UK construction, in site management, engineering, project management and design, so DefectLoop is built around how snagging really happens on site.</p>
+<section class="band wrap" aria-labelledby="who-title">
+<div class="head"><h2 id="who-title">Who's behind it</h2></div>
+<p>DefectLoop is made by Loaders Studios, founded by Zac Loader. Zac has spent his career in UK construction, in site management, engineering, project management and design, so DefectLoop is built around how snagging really happens on site.</p>
 </section>
 
-<section class="section container" aria-label="What you get">
-<div class="features">
-<div><h2 style="font-size:1.3rem">Say it, do not type it</h2><p>Speak or type one sentence. The app sorts it into a title, a location, a trade and a priority, with no signal needed.</p></div>
-<div><h2 style="font-size:1.3rem">Mark up the photo</h2><p>Draw an arrow, a circle or a box on the photo so nobody has to guess what you mean.</p></div>
-<div><h2 style="font-size:1.3rem">A report that looks like yours</h2><p>Your logo, your contact lines and your signature on a clean PDF, shared from your own email.</p></div>
+<section class="band wrap" aria-label="What you get">
+<div class="benefits">
+<div><h2>Say it, do not type it</h2><p>Speak or type one sentence. The app sorts it into a title, a location, a trade and a priority, with no signal needed.</p></div>
+<div><h2>Mark up the photo</h2><p>Draw an arrow, a circle or a box on the photo so nobody has to guess what you mean.</p></div>
+<div><h2>A report that looks like yours</h2><p>Your logo, your contact lines and your signature on a clean PDF, shared from your own email.</p></div>
 </div>
 </section>
 
-<section class="section container" id="faq" aria-labelledby="faq-title">
-<div class="section-head"><h2 id="faq-title">Questions</h2></div>
+<section class="band wrap" id="faq" aria-labelledby="faq-title">
+<div class="head"><h2 id="faq-title">Questions</h2></div>
 <div class="faq">
 <details><summary>Do I need an account?</summary><p>No. Open the app and start a project. Nothing to sign up to.</p></details>
 <details><summary>Where are my reports kept?</summary><p>On your phone, and nowhere else. A report leaves the phone only when you share it. Deleting the app deletes what is in it, so share the reports you need to keep first.</p></details>
@@ -283,8 +294,8 @@ DEFECT = """
 </div>
 </section>
 
-<section class="section container" aria-labelledby="legal-title">
-<div class="section-head"><h2 id="legal-title">Privacy and terms</h2></div>
+<section class="band wrap" aria-labelledby="legal-title">
+<div class="head"><h2 id="legal-title">Privacy and terms</h2></div>
 <p><a href="/defectloop/privacy/">Privacy policy</a> and <a href="/defectloop/terms/">terms of use</a> for the app.</p>
 </section>
 """
@@ -393,6 +404,5 @@ NOT_FOUND = """
 </section>
 """
 page("404.html", "Page not found - Loaders Studios", "Page not found.", NOT_FOUND)
-import v2
 v2.build(OUT, relink, ver)
 print("built")

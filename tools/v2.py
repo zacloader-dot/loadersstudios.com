@@ -1,5 +1,4 @@
-"""Loaders Studios v2 pages: the film home, Studio, Apps, Quizenshi, News and Contact.
-Called from build.py. Every page shares one header, one footer, assets/v2.css and assets/v2.js."""
+"""Shared page shell, app catalogue and studio pages. Built by tools/build.py."""
 import os, html
 
 PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.app"
@@ -12,11 +11,12 @@ NAV = [("/studio/", "Studio"), ("/apps/", "Apps"), ("/for-business/", "For busin
 VER = lambda rel: rel
 
 
-def page2(build_out, relink, path, title, description, body, current="", header="fade"):
+def page2(build_out, relink, path, title, description, body, current="", header="fade", head_extra=""):
     def links():
         return "".join(
             f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
     home = path == "index.html"
+    page_class = "home"
     script = VER('/assets/v2.js')
     extra = ""
     film_attr = ""
@@ -27,6 +27,17 @@ def page2(build_out, relink, path, title, description, body, current="", header=
 <link rel="preload" as="image" href="/film/c12/f001.webp" fetchpriority="high">
 <link rel="stylesheet" href="{VER('/assets/home.css')}">"""
         script = VER('/assets/home.js')
+    else:
+        page_class = "inner " + path.split("/")[0]
+        script = VER('/assets/pages.js')
+        extra = f"""
+<link rel="canonical" href="https://loadersstudios.com/{path.removesuffix('index.html')}">
+<link rel="stylesheet" href="{VER('/assets/home.css')}">
+<link rel="stylesheet" href="{VER('/assets/pages.css')}">{head_extra}"""
+    # The two galleries have many large images. Discover their hero first.
+    gallery_scene = {"quizenshi/index.html": 5, "apps/index.html": 6}.get(path)
+    preload = (f'<link rel="preload" as="image" href="/film/s{gallery_scene}.webp" fetchpriority="high">\n'
+               if gallery_scene else "")
     doc = f"""<!doctype html>
 <html lang="en-GB" class="no-js">
 <head>
@@ -46,10 +57,10 @@ def page2(build_out, relink, path, title, description, body, current="", header=
 <meta property="og:image:alt" content="Loaders Studios: a London street at dawn, with the Load Bar logo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+{preload}<link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{VER('/assets/v2.css')}">{extra}
 </head>
-<body{' class="home"' if home else ''}>
+<body class="{page_class}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top{' always' if header == 'solid' else ''}">
 <div class="wrap">
@@ -98,15 +109,6 @@ DOORS = [
 ]
 
 
-def door(c, href, tag, name, line, go, pic):
-    inner = f'{pic}<span class="tag">{tag}</span><h3>{name}</h3><p>{line}</p>' + (f'<span class="go">{go}</span>' if go else "")
-    if href:
-        return f'<a class="door {c}" href="{href}">{inner}</a>'
-    return f'<div class="door {c}">{inner}</div>'
-
-
-DOORS_HTML = "".join(door(*d) for d in DOORS)
-
 NEWS = [
     ("2026-12-02", "2 Dec 2026", "HomeHum is out on Google Play", "Our sleep sounds app is live in the UK. Free, with no adverts, ever."),
     ("2026-11-30", "30 Nov 2026", "Pounds Left is live", "Our take-home pay calculator is out at poundsleft.co.uk, with pension, ISA and mortgage calculators beside it."),
@@ -118,9 +120,9 @@ NEWS = [
 ]
 
 
-def news_list(items):
+def news_list(items, heading="h3"):
     return '<ol class="log">' + "".join(
-        f'<li class="rv"><time datetime="{d}">{nice}</time><div><h3>{h}</h3><p>{p}</p></div></li>' for d, nice, h, p in items) + "</ol>"
+        f'<li class="rv"><time datetime="{d}">{nice}</time><div><{heading}>{h}</{heading}><p>{p}</p></div></li>' for d, nice, h, p in items) + "</ol>"
 
 
 # ---------- home: the film ----------
@@ -141,13 +143,16 @@ BEATS = [
 SCENES = {"d-qz": 5, "d-hh": 8, "d-dl": 3, "d-pl": 4, "d-mm": 7}
 
 
-def feature(code, href, tag, name, line, _go, _pic):
+def feature(code, href, tag, name, line, go, _pic, catalogue=False):
+    heading = "h2" if catalogue else "h3"
+    priority = ' fetchpriority="low"' if catalogue else ""
+    action = f'<span class="go">{go}</span>' if catalogue and go else ""
     element = "a" if href else "article"
     link = f' href="{href}"' if href else ""
     arrow = '<span class="arrow" aria-hidden="true">↗</span>' if href else ""
     return f"""<{element} class="feature"{link}>
-<img src="/film/s{SCENES[code]}.webp" width="1280" height="720" loading="lazy" alt="">
-<div><span class="label">{tag}</span><h3>{name}</h3><p>{line}</p></div>{arrow}
+<img src="/film/s{SCENES[code]}.webp" width="1280" height="720" loading="lazy"{priority} alt="">
+<div><span class="label">{tag}</span><{heading}>{name}</{heading}><p>{line}</p>{action}</div>{arrow}
 </{element}>"""
 
 
@@ -181,7 +186,7 @@ HOME = f"""
 # ---------- studio ----------
 STUDIO = """
 <section class="hero">
-<img class="bg" src="/film/s9.webp" alt="">
+<img class="bg" fetchpriority="high" src="/film/s9.webp" alt="">
 <div class="wrap">
 <h1>Building for the next version of the world.</h1>
 <p class="lead">Loaders Studios Ltd is an independent studio in England. We make games, everyday apps and tools, and we use the newest tools to do it.</p>
@@ -227,14 +232,15 @@ STUDIO = """
 
 # ---------- apps ----------
 APPS = f"""
-<section class="hero plain">
+<section class="hero short">
+<img class="bg" fetchpriority="high" src="/film/s6.webp" alt="">
 <div class="wrap">
 <h1>Our apps.</h1>
 <p class="lead">Each one has its own name, its own look and its own home. Pick a door.</p>
 </div>
 </section>
-<section class="band" style="padding-top:0">
-<div class="wrap doors">{DOORS_HTML}</div>
+<section class="band compact">
+<div class="wrap features">{"".join(feature(*item, catalogue=True) for item in DOORS)}</div>
 </section>
 """
 
@@ -244,27 +250,27 @@ WORLDS = [("shadow-academy", "Shadow Academy", "Shadow Academy: a winding stone 
           ("spirit-kingdom", "Spirit Kingdom", "Spirit Kingdom: lantern-lit stairs and red gates climbing to a shrine under a red moon")]
 QUIZ = f"""
 <section class="hero">
-<img class="bg" src="/assets/img/neon-rebellion.webp" alt="" style="object-position:50% 30%">
+<img class="bg" fetchpriority="high" src="/film/s5.webp" alt="">
 <div class="wrap">
 <img src="/assets/img/quizenshi-icon.webp" alt="Quizenshi app icon" width="72" height="72" style="border-radius:18px;margin-bottom:24px">
 <h1>Quizenshi</h1>
 <p class="lead">Anime quiz battles. Every right answer powers your hero's next attack.</p>
 <div class="actions"><a class="btn" href="{PLAY_QUIZENSHI}">Get it on Google Play</a></div>
-<p class="hint">Free, with no adverts and nothing to buy in version 1.</p>
+<p class="note">Free, with no adverts and nothing to buy in version 1.</p>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap">
 <div class="head"><h2>Three worlds. One climb.</h2><p>Fight your way up Shadow Academy, Neon Rebellion and Spirit Kingdom. Each world has its own bosses waiting at the top.</p></div>
-<div class="shots">{"".join(f'<figure class="rv" style="margin:0"><img src="/assets/img/{f}.webp" alt="{alt}" loading="lazy"><figcaption class="muted" style="margin-top:12px">{n}</figcaption></figure>' for f, n, alt in WORLDS)}</div>
+<div class="shots">{"".join(f'<figure class="rv" style="margin:0"><img src="/assets/img/{f}.webp" width="864" height="1728" fetchpriority="low" alt="{alt}" loading="lazy"><figcaption class="muted" style="margin-top:12px">{n}</figcaption></figure>' for f, n, alt in WORLDS)}</div>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap split">
 <div class="rv"><h2>Answer fast. Hit hard.</h2><p class="lead">Every question is checked twice. Answer right and your hero strikes. Keep the streak going to land a special move.</p></div>
-<div class="shots rv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><img src="/assets/img/shot-01-battle.webp" alt="A battle in Quizenshi" loading="lazy"><img src="/assets/img/shot-02-special.webp" alt="A special move in Quizenshi" loading="lazy"></div>
+<div class="shots rv gameplay"><img width="540" height="960" fetchpriority="low" src="/assets/img/shot-01-battle.webp" alt="A battle in Quizenshi" loading="lazy"><img width="540" height="960" fetchpriority="low" src="/assets/img/shot-02-special.webp" alt="A special move in Quizenshi" loading="lazy"></div>
 </div>
 </section>
 
@@ -315,7 +321,7 @@ def biz():
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in BIZ_FAQ)
     return f'''
 <section class="hero">
-<img class="bg" src="/film/s3.webp" alt="">
+<img class="bg" fetchpriority="high" src="/film/s3.webp" alt="">
 <div class="wrap">
 <h1>Software that fits your business.</h1>
 <p class="lead">We build booking systems, job management apps and websites for businesses, shaped around how you already work.</p>
@@ -358,22 +364,24 @@ def biz():
 
 # ---------- news ----------
 NEWS_PAGE = f"""
-<section class="hero plain">
+<section class="hero short">
+<img class="bg" fetchpriority="high" src="/film/s2.webp" alt="">
 <div class="wrap"><h1>News.</h1><p class="lead">What the studio has shipped, newest first.</p></div>
 </section>
-<section class="band" style="padding-top:0"><div class="wrap">{news_list(NEWS)}</div></section>
+<section class="band compact"><div class="wrap">{news_list(NEWS, "h2")}</div></section>
 """
 
 # ---------- contact ----------
 CONTACT = """
-<section class="hero plain">
+<section class="hero short">
+<img class="bg" fetchpriority="high" src="/film/s4.webp" alt="">
 <div class="wrap"><h1>Get in touch.</h1><p class="lead">We read every email and answer as soon as we can.</p></div>
 </section>
-<section class="band" style="padding-top:0">
+<section class="band compact">
 <div class="wrap cards">
-<div class="card"><h3>Help with an app</h3><p><a href="mailto:support@loadersstudios.com">support@loadersstudios.com</a></p><p>Put the app's name in the subject.</p></div>
-<div class="card"><h3>Software or a website for your business</h3><p><a href="mailto:hello@loadersstudios.com?subject=Software%20for%20my%20business">hello@loadersstudios.com</a></p><p>Tell us what your business does and what slows it down. <a href="/for-business/">What we build</a>.</p></div>
-<div class="card"><h3>Press, partners and business</h3><p><a href="mailto:hello@loadersstudios.com">hello@loadersstudios.com</a></p></div>
+<div class="card"><h2>Help with an app</h2><p><a href="mailto:support@loadersstudios.com">support@loadersstudios.com</a></p><p>Put the app's name in the subject.</p></div>
+<div class="card"><h2>Software or a website for your business</h2><p><a href="mailto:hello@loadersstudios.com?subject=Software%20for%20my%20business">hello@loadersstudios.com</a></p><p>Tell us what your business does and what slows it down. <a href="/for-business/">What we build</a>.</p></div>
+<div class="card"><h2>Press, partners and business</h2><p><a href="mailto:hello@loadersstudios.com">hello@loadersstudios.com</a></p></div>
 </div>
 </section>
 """
@@ -388,12 +396,12 @@ def build(out, relink, ver=None):
     page2(out, relink, "studio/index.html", "The studio - Loaders Studios",
           "Who Loaders Studios is, what we make and where we're heading.", STUDIO, "/studio/")
     page2(out, relink, "apps/index.html", "Our apps - Loaders Studios",
-          "Quizenshi, HomeHum, DefectLoop, Pounds Left and Mabu Mabu.", APPS, "/apps/", header="solid")
+          "Quizenshi, HomeHum, DefectLoop, Pounds Left and Mabu Mabu.", APPS, "/apps/")
     page2(out, relink, "quizenshi/index.html", "Quizenshi: anime quiz battles - Loaders Studios",
           "Anime quiz battles on Google Play. Free, with no adverts and nothing to buy in version 1.", QUIZ, "/apps/")
     page2(out, relink, "for-business/index.html", "Software and websites for your business - Loaders Studios",
           "Loaders Studios builds booking systems, job management apps, branded apps and websites for businesses.", biz(), "/for-business/")
     page2(out, relink, "news/index.html", "News - Loaders Studios",
-          "What Loaders Studios has shipped, newest first.", NEWS_PAGE, "/news/", header="solid")
+          "What Loaders Studios has shipped, newest first.", NEWS_PAGE, "/news/")
     page2(out, relink, "contact/index.html", "Contact - Loaders Studios",
-          "Email Loaders Studios for help with an app, press or business.", CONTACT, "/contact/", header="solid")
+          "Email Loaders Studios for help with an app, press or business.", CONTACT, "/contact/")
