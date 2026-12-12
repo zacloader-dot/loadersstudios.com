@@ -16,6 +16,17 @@ def page2(build_out, relink, path, title, description, body, current="", header=
     def links():
         return "".join(
             f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
+    home = path == "index.html"
+    script = VER('/assets/v2.js')
+    extra = ""
+    film_attr = ""
+    if home:
+        film_attr = f' data-film-src="{script}"'
+        extra = f"""
+<link rel="canonical" href="https://loadersstudios.com/">
+<link rel="preload" as="image" href="/film/c12/f001.webp" fetchpriority="high">
+<link rel="stylesheet" href="{VER('/assets/home.css')}">"""
+        script = VER('/assets/home.js')
     doc = f"""<!doctype html>
 <html lang="en-GB" class="no-js">
 <head>
@@ -36,9 +47,9 @@ def page2(build_out, relink, path, title, description, body, current="", header=
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{VER('/assets/v2.css')}">
+<link rel="stylesheet" href="{VER('/assets/v2.css')}">{extra}
 </head>
-<body>
+<body{' class="home"' if home else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top{' always' if header == 'solid' else ''}">
 <div class="wrap">
@@ -58,7 +69,7 @@ def page2(build_out, relink, path, title, description, body, current="", header=
 <small>Loaders Studios Ltd, registered in England and Wales, company number 17225067. Registered office: 27 Old Gloucester Street, London, WC1N 3AX (<a href="{CH}">Companies House</a>).</small>
 </div>
 </footer>
-<script src="{VER('/assets/v2.js')}"></script>
+<script src="{script}"{film_attr}></script>
 </body>
 </html>
 """
@@ -114,8 +125,8 @@ def news_list(items):
 
 # ---------- home: the film ----------
 BEATS = [
-    '<h1 class="film-h1">Modern was yesterday.</h1><p class="lead">Loaders Studios is an independent studio in England, building apps, games and tools for what comes next.</p>'
-    '<div class="actions"><a class="btn" href="#apps">See what we\'re building</a><a class="btn quiet" href="/studio/">The studio</a></div><p class="hint">Scroll to watch it change.</p>',
+    '<h1 class="film-h1">Modern was yesterday<span>.</span></h1><p class="lead">Loaders Studios is an independent studio in England, building apps, games and tools for what comes next.</p>'
+    '<div class="actions"><a class="btn" href="#apps">Explore apps</a><a class="btn quiet" href="/studio/">The studio</a></div><p class="hint">Scroll to watch</p>',
     "<h2>The world is getting its next update.</h2>",
     "<h2>For the people who build the real world.</h2>",
     "<h2>Things as they are. Only easier.</h2>",
@@ -126,32 +137,44 @@ BEATS = [
     "<h2>Loaders Studios.</h2><p class=\"lead\">Loading what comes next.</p>",
 ]
 
+# Reuse the catalogue copy and destinations with the matching scene from the film.
+SCENES = {"d-qz": 5, "d-hh": 8, "d-dl": 3, "d-pl": 4, "d-mm": 7}
+
+
+def feature(code, href, tag, name, line, _go, _pic):
+    element = "a" if href else "article"
+    link = f' href="{href}"' if href else ""
+    arrow = '<span class="arrow" aria-hidden="true">↗</span>' if href else ""
+    return f"""<{element} class="feature"{link}>
+<img src="/film/s{SCENES[code]}.webp" width="1280" height="720" loading="lazy" alt="">
+<div><span class="label">{tag}</span><h3>{name}</h3><p>{line}</p></div>{arrow}
+</{element}>"""
+
+
 HOME = f"""
 <section class="story" id="story" aria-label="Loaders Studios, a short film">
-<div class="screen" aria-hidden="true"><canvas id="cv"></canvas></div>
+<div class="screen" aria-hidden="true"><img class="opening" src="/film/c12/f001.webp" width="1280" height="720" fetchpriority="high" alt=""><canvas id="cv"></canvas></div>
 <div class="beats">{"".join(f'<div class="beat"><div class="wrap"><div class="txt">{b}</div></div></div>' for b in BEATS)}</div>
 </section>
 
-<section class="shelf" id="apps" aria-labelledby="apps-title">
-<div class="pinned">
-<div class="wrap"><h2 id="apps-title">Pick a door.</h2></div>
-<div class="track" id="track">{DOORS_HTML}</div>
-</div>
+<section class="wrap collection" id="apps" aria-labelledby="apps-title" tabindex="-1">
+<div class="head"><h2 id="apps-title">Apps &amp; games</h2><a href="/apps/">All apps</a></div>
+<div class="features">{"".join(feature(*item) for item in DOORS)}</div>
 </section>
 
-<section class="band">
-<div class="wrap split">
-<div class="rv"><h2>Every app gets its own name, look and home.</h2></div>
-<div class="rv"><p class="lead" style="margin-top:0">Games, everyday tools, learning for children and whatever comes next. Built with AI, checked by people, made to last.</p>
-<div class="actions"><a class="btn quiet" href="/studio/">Where we're heading</a><a class="btn quiet" href="/for-business/">Software for your business</a></div></div>
-</div>
-</section>
-
-<section class="band">
+<section class="studio-scene">
+<img src="/film/s2.webp" alt="" width="1280" height="720" loading="lazy">
 <div class="wrap">
-<div class="head"><h2>News</h2><a href="/news/">All news</a></div>
-{news_list(NEWS[:3])}
+<p class="label">The studio</p>
+<h2>Made in England.</h2>
+<p class="lead">We build games, everyday tools and learning apps for children. Each has its own name, look and home. We use AI to build them and people to check the work.</p>
+<div class="actions"><a class="btn" href="/studio/">Meet the studio</a><a class="btn quiet" href="/for-business/">For business</a></div>
 </div>
+</section>
+
+<section class="wrap updates">
+<div class="head"><h2>Studio news</h2><a href="/news/">All news</a></div>
+{news_list(NEWS[:3])}
 </section>
 """
 
