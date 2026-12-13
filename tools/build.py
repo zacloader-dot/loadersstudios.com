@@ -170,7 +170,7 @@ page("sleep-sounds/index.html", "HomeHum: Vacuum & White Noise - Loaders Studios
 SLEEP_PRIVACY = """
 <article class="legal container">
 <h1>HomeHum: privacy policy</h1>
-<p class="updated">Last updated <time datetime="2026-12-01">1 December 2026</time></p>
+<p class="updated">Last updated <time datetime="2026-12-13">13 December 2026</time></p>
 
 <h2>Who we are</h2>
 <p>The HomeHum app ("HomeHum: Sleep Sounds") is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). We are registered with the Information Commissioner's Office (registration ZC310438). For anything about your data, email <a href="mailto:support@loadersstudios.com?subject=HomeHum%20privacy">support@loadersstudios.com</a>.</p>
@@ -187,10 +187,10 @@ SLEEP_PRIVACY = """
 <p>After you tap Start, the app tells us when it is opened, which sound or mix is started, when a timer is set, when a second sound is added to a mix, and how long the sound played and whether Stop or the timer ended it. Each count also says how many days ago the app was installed. These counts carry no name, no account and no device or advertising ID. You can turn play stats off at any time in Settings (Share play stats).</p>
 <p>They are collected by Aptabase on servers in the European Union and kept for up to five years. We use them to see which sounds people play, so we can make the app better. Our lawful basis is our legitimate interest in improving the app.</p>
 
-<h2>Google Play</h2>
-<p>Google Play handles downloads and updates under Google's own privacy policy. Google may send us anonymous crash and performance reports, which we use only to fix problems.</p>
+<h2>App Store and Google Play</h2>
+<p>The App Store and Google Play handle downloads and updates under Apple's and Google's own privacy policies. They may send us anonymous crash and performance reports, which we use only to fix problems.</p>
 <h2>Memberships and payments</h2>
-<p>Optional memberships (on sale soon) are bought through Google Play, and Google Play takes the payment. We never see, receive or keep your card or bank details. Google tells us which membership was bought, its order number and whether it is still active, so the app can unlock the members' sounds and we can help you with a refund. We keep that only as long as we need it for those purposes and for our tax records.</p>
+<p>Optional memberships are bought through the App Store on iPhone or Google Play on Android, and that store takes the payment. We never see, receive or keep your card or bank details. The store tells us which membership was bought, its order number and whether it is still active, so the app can unlock the members' sounds and we can help you with a refund. We keep that only as long as we need it for those purposes and for our tax records.</p>
 
 <h2>Emails to us</h2>
 <p>If you email us, we use what you send only to answer you. We delete support emails 12 months after the last message.</p>
@@ -211,7 +211,7 @@ page("sleep-sounds/privacy/index.html", "HomeHum privacy policy - Loaders Studio
 SLEEP_TERMS = """
 <article class="legal container">
 <h1>HomeHum: terms of use</h1>
-<p class="updated">Last updated <time datetime="2026-12-01">1 December 2026</time></p>
+<p class="updated">Last updated <time datetime="2026-12-13">13 December 2026</time></p>
 
 <h2>Who we are</h2>
 <p>The HomeHum app ("HomeHum: Sleep Sounds") is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). Contact us at <a href="mailto:support@loadersstudios.com?subject=HomeHum">support@loadersstudios.com</a>.</p>
@@ -223,13 +223,15 @@ SLEEP_TERMS = """
 <p>The app plays sounds. It is not a medical device and does not diagnose or treat anything. Keep the volume at a comfortable level, and when using it for a baby, keep the volume low and the phone well away from the cot.</p>
 
 <h2>Memberships</h2>
-<p>Memberships are optional and on sale soon. The free sounds stay free.</p>
+<p>Memberships are optional. The free sounds stay free. They are on sale on iPhone now and come to Android soon.</p>
 <ul>
-<li><strong>Prices:</strong> £1.99 a month, £12.99 a year, or £24.99 once for life (UK prices). The price shown in Google Play before you pay is the one that applies.</li>
-<li><strong>Paying:</strong> you buy through Google Play, which takes the payment. We never see or keep your card or bank details.</li>
-<li><strong>Renewing:</strong> monthly and yearly memberships renew automatically at the end of each period until you cancel. The lifetime membership is a single payment and never renews.</li>
-<li><strong>Cancelling:</strong> open the Google Play Store app, tap your profile picture, then Payments and subscriptions, then Subscriptions, choose HomeHum and tap Cancel subscription. Deleting the app does not cancel it. After you cancel, you keep the members' sounds until the end of the period you have paid for.</li>
-<li><strong>Refunds:</strong> refunds are made through Google Play under Google Play's refund policy. Ask Google Play from your order history, or email us with your Google Play order number and we will help.</li>
+<li><strong>Prices:</strong> £1.99 a month, £12.99 a year, or £24.99 once for life (UK prices). The price shown in the App Store or Google Play before you pay is the one that applies.</li>
+<li><strong>Paying:</strong> you buy through the App Store or Google Play, which takes the payment from your Apple Account or Google account when you confirm. We never see or keep your card or bank details.</li>
+<li><strong>Renewing:</strong> monthly and yearly memberships renew automatically at the end of each period unless you cancel at least 24 hours before it ends. Your account is charged for the next period within the 24 hours before the current one ends. The lifetime membership is a single payment and never renews.</li>
+<li><strong>Cancelling on iPhone:</strong> open Settings, tap your name, then Subscriptions, choose HomeHum and tap Cancel Subscription.</li>
+<li><strong>Cancelling on Android:</strong> open the Google Play Store app, tap your profile picture, then Payments and subscriptions, then Subscriptions, choose HomeHum and tap Cancel subscription.</li>
+<li>Deleting the app does not cancel a membership. After you cancel, you keep the members' sounds until the end of the period you have paid for.</li>
+<li><strong>Refunds:</strong> refunds are made by the store you paid, under its own refund policy: Apple at reportaproblem.apple.com, or Google Play from your order history. You can also email us with your order number and we will help.</li>
 </ul>
 
 <h2>Keeping it working</h2>
@@ -315,8 +317,8 @@ DEFECT_PRIVACY = """
 <h2>Other people in your photos and reports</h2>
 <p>Site photos and reports can show or name other people. You decide what to capture and who to send it to, and you are responsible for following your site's rules and data protection law when you do.</p>
 
-<h2>Google Play</h2>
-<p>Google Play handles downloads and updates under Google's own privacy policy. Google may send us anonymous crash and performance reports, which we use only to fix problems.</p>
+<h2>App Store and Google Play</h2>
+<p>The App Store and Google Play handle downloads and updates under Apple's and Google's own privacy policies. They may send us anonymous crash and performance reports, which we use only to fix problems.</p>
 
 <h2>Emails to us</h2>
 <p>If you email us, we use what you send only to answer you. We delete support emails 12 months after the last message.</p>
