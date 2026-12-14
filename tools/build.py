@@ -400,6 +400,50 @@ SITE_PRIVACY = """
 """
 page("privacy/index.html", "Website privacy - Loaders Studios", "Privacy notice for loadersstudios.com.", SITE_PRIVACY)
 
+POSTLARK_PRIVACY = """
+<article class="legal container">
+<h1>Postlark: privacy policy</h1>
+<p class="updated">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+
+<h2>Who we are</h2>
+<p>Postlark: Life in the UK Test is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). We are registered with the Information Commissioner's Office (registration ZC310438). If you have a question about your information, email <a href="mailto:support@loadersstudios.com?subject=Postlark%20privacy">support@loadersstudios.com</a>.</p>
+
+<h2>The short version</h2>
+<ul>
+<li>You can study without an account or an internet connection.</li>
+<li>We do not receive your answers, scores or listening choices.</li>
+<li>No adverts and no tracking.</li>
+</ul>
+
+<h2>Your progress</h2>
+<p>The app saves your place on your phone or tablet, so you can come back to a question and see what to practise next. It keeps your answers, results, questions to try again, chapter progress, dates, streaks, points, stamps and settings. It also remembers how many free mock tests you have used.</p>
+<p>We cannot see or recover this information. It stays on your device until the app replaces an older result, you clear the app's storage or you uninstall the app. Clearing storage removes all your progress. Android backup is switched off.</p>
+
+<h2>Listening</h2>
+<p>The recordings come with the app. If you play a chapter with the screen off, Android can show its title, reader and playback controls on your lock screen, so someone looking at that screen might see what you are listening to. The app does not use your microphone.</p>
+
+<h2>Sharing a result</h2>
+<p>If you choose Share result, your device opens its sharing screen. The message includes the daily challenge number, your score, a line of coloured squares showing which answers you got right, and your streak. It leaves out the questions and the answers you chose. You decide whether to send it and which app to use. That app handles anything you send under its own privacy policy. We do not receive a copy.</p>
+
+<h2>Google Play and payments</h2>
+<p>Purchases are switched off in this version, and we do not ask for payment details. Google Play handles installs and updates under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+
+<h2>Emails to us</h2>
+<p>If you email us, we receive your address and anything you include, and we use it only to reply and help you with the app. Our lawful basis is our legitimate interest in answering support requests. We delete support emails 12 months after the last message. Please leave out identity documents, immigration paperwork and test booking details. We do not need them to help you.</p>
+
+<h2>Children</h2>
+<p>The app is made for adults preparing for the Life in the UK test. It does not ask children for personal information.</p>
+
+<h2>Your rights</h2>
+<p>For information you have sent us, you can ask for a copy, ask us to correct or delete it, ask us to restrict its use, or object to how we use it, by emailing <a href="mailto:support@loadersstudios.com?subject=Postlark%20privacy">support@loadersstudios.com</a>. Your study record stays on your device, so we cannot search it for you. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we update it here and change the date at the top.</p>
+</article>
+"""
+page("life-in-uk/privacy/index.html", "Postlark privacy policy - Loaders Studios",
+     "How the Postlark: Life in the UK Test app by Loaders Studios Ltd handles data.", POSTLARK_PRIVACY)
+
 NOT_FOUND = """
 <section class="hero container">
 <h1>This page is still <span class="highlight">loading.</span></h1>
