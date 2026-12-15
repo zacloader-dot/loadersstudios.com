@@ -89,7 +89,7 @@ DOORS = [
      '<img class="art" src="/assets/img/neon-rebellion.webp" alt="" loading="lazy">'),
     ("d-hh", "/sleep-sounds/", "Live on Google Play", "HomeHum", "Real vacuum cleaners, rain, fans and soft noise for sleep. No adverts, ever.", "Enter HomeHum",
      '<div class="pic"><img src="/assets/img/v2/homehum-home.webp" alt="HomeHum\'s home screen, with vacuum cleaner sounds to pick from" loading="lazy"></div>'),
-    ("d-dl", "/defectloop/", "Coming to Google Play", "DefectLoop", "Walk the site. Say what you see. A clean snagging report before you leave.", "Enter DefectLoop",
+    ("d-dl", "/defectloop/", "On the App Store", "DefectLoop", "Walk the site. Say what you see. A clean snagging report before you leave.", "Enter DefectLoop",
      '<div class="pic"><img src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop\'s list of snags, each with a photo and a status" loading="lazy"></div>'),
     ("d-pl", "https://poundsleft.co.uk", "Live on the web", "Pounds Left", "See what is left of your pay, with pension, ISA and mortgage calculators beside it.", "Open Pounds Left",
      '<span class="big" aria-hidden="true">£ left?</span>'),

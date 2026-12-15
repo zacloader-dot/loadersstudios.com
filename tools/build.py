@@ -249,9 +249,9 @@ DEFECT = """
 <div>
 <h1>DefectLoop</h1>
 <p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Snagging and site reports from your phone. Take the photo, say what is wrong, and send a branded PDF before you leave site.</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="https://apps.apple.com/gb/app/id6846703426">Download on the App Store</a><a class="button button-quiet" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
 <p style="margin-top:20px;color:var(--text-soft)">For site managers, contractors and anyone who signs off building work.</p>
-<p style="margin-top:8px;color:var(--text-soft)">Coming to Google Play. <a href="mailto:hello@loadersstudios.com?subject=Tell%20me%20when%20DefectLoop%20is%20out">Email us to hear when it's out</a> (hello@loadersstudios.com).</p>
+<p style="margin-top:8px;color:var(--text-soft)">On iPhone now. Android is coming soon to Google Play. <a href="mailto:hello@loadersstudios.com?subject=Tell%20me%20when%20DefectLoop%20is%20on%20Android">Email us to hear when it's out</a> (hello@loadersstudios.com).</p>
 </div>
 <img class="shot-img" src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop's list of snags for Block B, Level 2" width="787" height="1400">
 </section>
@@ -296,7 +296,7 @@ page("defectloop/index.html", "DefectLoop - Loaders Studios",
 DEFECT_PRIVACY = """
 <article class="legal container">
 <h1>DefectLoop: privacy policy</h1>
-<p class="updated">Last updated <time datetime="2026-12-11">11 December 2026</time></p>
+<p class="updated">Last updated <time datetime="2026-12-15">15 December 2026</time></p>
 
 <h2>Who we are</h2>
 <p>The DefectLoop app is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). We are registered with the Information Commissioner's Office (registration ZC310438). For anything about your data, email <a href="mailto:support@loadersstudios.com?subject=DefectLoop%20privacy">support@loadersstudios.com</a>.</p>
@@ -304,13 +304,16 @@ DEFECT_PRIVACY = """
 <h2>The short version</h2>
 <ul>
 <li>No account, no adverts, no tracking and no advertising ID.</li>
-<li>Your projects, entries, photos, logo and signature are kept on your phone only. Nothing is sent to us.</li>
+<li>Your projects, entries, photos, logo and signature are kept on your phone. Nothing is sent to us.</li>
 <li>A report leaves your phone only when you share or email it yourself.</li>
-<li>If you buy DefectLoop Pro, Google Play takes the payment. We never see your card or bank details.</li>
+<li>If you buy DefectLoop Pro, Google Play or the App Store takes the payment. We never see your card or bank details.</li>
 </ul>
 
 <h2>What the app uses on your phone</h2>
 <p>The camera and your photo library are used only when you add a photo to an entry or choose a logo. The app does not record sound: when you dictate, your phone's own keyboard turns your speech into text, under your phone maker's privacy policy.</p>
+
+<h2>Phone backups</h2>
+<p>Your phone's own backup or transfer settings, such as iCloud backup or moving to a new phone, may affect whether copies of DefectLoop's data exist. Apple and Google run those under their own privacy policies; we cannot see them. DefectLoop has no project backup of its own, and Restore purchases brings back Pro only, not your projects.</p>
 
 <h2>Reports you send</h2>
 <p>When you tap Share or Email, your phone's own share or mail screen opens with the PDF. You choose who gets it, and it goes through the app or mail account you pick. We never receive a copy.</p>
@@ -319,10 +322,10 @@ DEFECT_PRIVACY = """
 <p>Site photos and reports can show or name other people. You decide what to capture and who to send it to, and you are responsible for following your site's rules and data protection law when you do.</p>
 
 <h2>DefectLoop Pro and payments</h2>
-<p>If you subscribe to DefectLoop Pro, Google Play takes the payment. We never see or keep your card or bank details. Google Play tells the app whether your subscription is active, and the app keeps that answer on your phone. We have no account for you and no server, so we hold no record of your purchase; your purchase history is in your Google account.</p>
+<p>If you subscribe to DefectLoop Pro, Google Play (on Android) or the App Store (on iPhone) takes the payment. We never see or keep your card or bank details. The store tells the app whether your subscription is active, and the app keeps that answer on your phone. We have no account for you and no server, so we hold no record of your purchase; your purchase history is in your Google or Apple account.</p>
 
-<h2>Google Play</h2>
-<p>Google Play handles downloads and updates under Google's own privacy policy. Google may send us anonymous crash and performance reports, which we use only to fix problems.</p>
+<h2>Google Play and the App Store</h2>
+<p>Google Play and the App Store handle downloads and updates under Google's and Apple's own privacy policies. They may send us anonymous crash and performance reports, which we use only to fix problems.</p>
 
 <h2>Emails to us</h2>
 <p>If you email us, we use what you send only to answer you. We delete support emails 12 months after the last message.</p>
@@ -343,7 +346,7 @@ page("defectloop/privacy/index.html", "DefectLoop privacy policy - Loaders Studi
 DEFECT_TERMS = """
 <article class="legal container">
 <h1>DefectLoop: terms of use</h1>
-<p class="updated">Last updated <time datetime="2026-12-11">11 December 2026</time></p>
+<p class="updated">Last updated <time datetime="2026-12-15">15 December 2026</time></p>
 
 <h2>Who we are</h2>
 <p>The DefectLoop app is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). Contact us at <a href="mailto:support@loadersstudios.com?subject=DefectLoop">support@loadersstudios.com</a>.</p>
@@ -352,10 +355,11 @@ DEFECT_TERMS = """
 <p>The app is free to download. You may use it for your own work, including paid work for your clients. Please do not copy, resell or take apart the app itself.</p>
 
 <h2>Free reports</h2>
-<p>The free version allows 3 reports in each calendar month. A report counts the first time you share or email it; previews never count, and sending the same report again does not count. Unused free reports do not carry over to the next month.</p>
+<p>The free version allows 3 reports in each calendar month. A report counts the first time you open Share or Email for it, even if you then cancel on that screen. Previews never count, and sending the same report again does not count. Starting a new visit makes a new report. Unused free reports do not carry over to the next month.</p>
 
 <h2>DefectLoop Pro</h2>
-<p>DefectLoop Pro is a subscription sold through Google Play at the price shown in the app before you buy. Monthly and yearly plans renew automatically until you cancel. You can cancel at any time in the Play Store (Payments and subscriptions); Pro stays on until the end of the period you have paid for. Refunds are handled under Google Play's refund policy; you can also email <a href="mailto:support@loadersstudios.com?subject=DefectLoop%20Pro">support@loadersstudios.com</a> with your order number. If Pro ends, your reports stay on your phone, reports you have already sent can still be sent again, and new reports no longer carry your logo and signature.</p>
+<p>DefectLoop Pro is a subscription sold through Google Play (Android) or the App Store (iPhone) at the price shown in the app before you buy. Monthly and yearly plans renew automatically until you cancel; payment is taken by the store when you confirm the purchase and at each renewal. You can cancel at any time in the Play Store (Payments and subscriptions) or on iPhone in Settings, then your name, then Subscriptions, at least 24 hours before the period ends; Pro stays on until the end of the period you have paid for. Refunds are handled under Google Play's or Apple's refund policy; you can also email <a href="mailto:support@loadersstudios.com?subject=DefectLoop%20Pro">support@loadersstudios.com</a> with your order number. Deleting the app does not cancel a subscription. Restore purchases brings back Pro on a new phone; it does not bring back projects. If Pro ends, your reports stay on your phone, reports you have already sent can still be sent again, and new reports no longer carry your logo and signature.</p>
+<p>If you got DefectLoop from the App Store, Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User Licence Agreement</a> also applies. Apple is not responsible for the app or for support; contact us instead.</p>
 
 <h2>Your reports are yours</h2>
 <p>What you record and the reports you make belong to you. You are responsible for what they say, for checking them before you send them, and for who you send them to.</p>
