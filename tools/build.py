@@ -251,6 +251,7 @@ MABU = """
 <section class="hero container">
 <h1 class="mabu-logo"><img src="/assets/img/mabu/logo.webp" width="240" height="240" alt="Mabu Mabu"></h1>
 <p class="lead">Small, chunky creatures who came a long way to learn about Earth, because it is the most interesting planet there is. Their fun-facts quiz game for children aged 7 to 10 is coming soon.</p>
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button" href="https://mabumabu.co.uk/">Visit the Mabu Mabu website</a></div>
 </section>
 
 <section class="section container" aria-labelledby="cast-title">
