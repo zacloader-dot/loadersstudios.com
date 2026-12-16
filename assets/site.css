@@ -254,3 +254,10 @@ a:hover { color: var(--text-soft); }
 .screens figure { margin: 0; }
 .screens img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 16px 40px var(--shadow-shot); }
 .screens figcaption { margin-top: 12px; color: var(--text-soft); }
+
+/* official store badges (tools/stores.py): Apple's and Google's artwork, same height, never recoloured */
+.store-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.store-badge { display: inline-block; line-height: 0; border-radius: 10px; transition: transform .2s; }
+.store-badge:hover { transform: translateY(-2px); }
+.store-badge img { height: 48px; width: auto; display: block; }
+@media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } .store-badge:hover { transform: none; } }

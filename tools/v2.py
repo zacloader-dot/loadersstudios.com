@@ -1,6 +1,7 @@
 """Loaders Studios v2 pages: the film home, Studio, Apps, Quizenshi, News and Contact.
 Called from build.py. Every page shares one header, one footer, assets/v2.css and assets/v2.js."""
 import os, html
+from stores import badges
 
 PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.app"
 PLAY_HOMEHUM = "https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds"
@@ -85,29 +86,38 @@ MABU_ALT = {"globb": "Globb, a red one-eyed Mabu", "nubby": "Nubby, a yellow bun
             "blorp": "Blorp, a blue jellyfish Mabu", "chuzzo": "Chuzzo, a purple fluffy Mabu"}
 MABUS = "".join(f'<img src="/assets/img/v2/mabu-{n}.webp" alt="{a}">' for n, a in MABU_ALT.items())
 DOORS = [
-    ("d-qz", "/quizenshi/", "Live on Google Play", "Quizenshi", "Anime quiz battles. Answer fast, hit hard.", "Enter Quizenshi",
+    ("d-qz", "/quizenshi/", "App Store and Google Play", "Quizenshi", "Anime quiz battles. Answer fast, hit hard.", "Enter Quizenshi",
      '<img class="art" src="/assets/img/neon-rebellion.webp" alt="" loading="lazy">'),
     ("d-hh", "/sleep-sounds/", "Live on Google Play", "HomeHum", "Real vacuum cleaners, rain, fans and soft noise for sleep. No adverts, ever.", "Enter HomeHum",
      '<div class="pic"><img src="/assets/img/v2/homehum-home.webp" alt="HomeHum\'s home screen, with vacuum cleaner sounds to pick from" loading="lazy"></div>'),
-    ("d-dl", "/defectloop/", "On the App Store", "DefectLoop", "Walk the site. Say what you see. A clean snagging report before you leave.", "Enter DefectLoop",
+    ("d-dl", "/defectloop/", "App Store and Google Play", "DefectLoop", "Walk the site. Say what you see. A clean snagging report before you leave.", "Enter DefectLoop",
      '<div class="pic"><img src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop\'s list of snags, each with a photo and a status" loading="lazy"></div>'),
-    ("d-pl", "https://poundsleft.co.uk", "Live on the web", "Pounds Left", "See what is left of your pay, with pension, ISA and mortgage calculators beside it.", "Open Pounds Left",
+    ("d-pl", "https://poundsleft.co.uk", "Web and Google Play", "Pounds Left", "See what is left of your pay, with pension, ISA and mortgage calculators beside it.", "Open Pounds Left",
      '<span class="big" aria-hidden="true">£ left?</span>'),
     ("d-mm", "", "Coming soon", "Mabu Mabu", "A fun-facts quiz game for children aged 7 to 10.", "",
      f'<div class="pic">{MABUS}</div>'),
 ]
 
 
+STORE_KEY = {"d-qz": "quizenshi", "d-hh": "homehum", "d-dl": "defectloop", "d-pl": "poundsleft"}
+
+
 def door(c, href, tag, name, line, go, pic):
     inner = f'{pic}<span class="tag">{tag}</span><h3>{name}</h3><p>{line}</p>' + (f'<span class="go">{go}</span>' if go else "")
     if href:
-        return f'<a class="door {c}" href="{href}">{inner}</a>'
-    return f'<div class="door {c}">{inner}</div>'
+        card = f'<a class="door {c}" href="{href}">{inner}</a>'
+    else:
+        card = f'<div class="door {c}">{inner}</div>'
+    return f'<div class="door-item">{card}{badges(STORE_KEY.get(c, ""), name)}</div>'
 
 
 DOORS_HTML = "".join(door(*d) for d in DOORS)
 
 NEWS = [
+    ("2026-12-16", "16 Dec 2026", "DefectLoop and Pounds Left are on Google Play", "DefectLoop, our snagging app, is now on Android as well as iPhone. Pounds Left, our take-home pay calculator, is out as an Android app."),
+    ("2026-12-15", "15 Dec 2026", "Quizenshi 1.2 on iPhone: The Forgotten Observatory", "A new story chapter to climb, plus the optional Quizenshi Pass."),
+    ("2026-12-14", "14 Dec 2026", "DefectLoop is on the App Store", "Our snagging app is live on iPhone in the UK. Free to download, with optional DefectLoop Pro."),
+    ("2026-12-11", "11 Dec 2026", "Quizenshi is on the App Store", "Our anime quiz battler is now on iPhone as well as Android."),
     ("2026-12-02", "2 Dec 2026", "HomeHum is out on Google Play", "Our sleep sounds app is live in the UK. Free, with no adverts, ever."),
     ("2026-11-30", "30 Nov 2026", "Pounds Left is live", "Our take-home pay calculator is out at poundsleft.co.uk, with pension, ISA and mortgage calculators beside it."),
     ("2026-11-30", "30 Nov 2026", "The snagging app becomes DefectLoop", "Our site snagging app has its name. Photo, voice and a branded PDF before you leave site."),
@@ -192,7 +202,7 @@ STUDIO = """
 <div class="wrap">
 <div class="head"><h2>What we make</h2></div>
 <div class="cols">
-<div class="rv"><div class="mark"></div><h3>Games</h3><p>Worlds people want to come back to. Quizenshi, our anime quiz battler, is out now on Google Play.</p></div>
+<div class="rv"><div class="mark"></div><h3>Games</h3><p>Worlds people want to come back to. Quizenshi, our anime quiz battler, is out now on the App Store and Google Play.</p></div>
 <div class="rv"><div class="mark"></div><h3>Everyday apps</h3><p>Small apps that do one job really well. HomeHum for sleep and Pounds Left for your pay.</p></div>
 <div class="rv"><div class="mark"></div><h3>Tools for work</h3><p>Software for people who work with their hands. DefectLoop turns a walk round site into a report.</p></div>
 <div class="rv"><div class="mark"></div><h3>Learning</h3><p>Fun that teaches something. Mabu Mabu, a fun-facts game for children, is on the way.</p></div>
@@ -249,8 +259,8 @@ QUIZ = f"""
 <img src="/assets/img/quizenshi-icon.webp" alt="Quizenshi app icon" width="72" height="72" style="border-radius:18px;margin-bottom:24px">
 <h1>Quizenshi</h1>
 <p class="lead">Anime quiz battles. Every right answer powers your hero's next attack.</p>
-<div class="actions"><a class="btn" href="{PLAY_QUIZENSHI}">Get it on Google Play</a></div>
-<p class="hint">Free, with no adverts and nothing to buy in version 1.</p>
+{badges("quizenshi", "Quizenshi")}
+<p class="hint">Free to play on iPhone and Android.</p>
 </div>
 </section>
 
@@ -383,14 +393,14 @@ def build(out, relink, ver=None):
     global VER
     if ver: VER = ver
     page2(out, relink, "index.html", "Loaders Studios - building for what comes next",
-          "Loaders Studios is an independent studio in England, building apps, games and tools for what comes next. Makers of Quizenshi, HomeHum and Pounds Left.",
+          "Loaders Studios is an independent studio in England, building apps, games and tools for what comes next. Makers of Quizenshi, HomeHum, DefectLoop and Pounds Left.",
           HOME)
     page2(out, relink, "studio/index.html", "The studio - Loaders Studios",
           "Who Loaders Studios is, what we make and where we're heading.", STUDIO, "/studio/")
     page2(out, relink, "apps/index.html", "Our apps - Loaders Studios",
           "Quizenshi, HomeHum, DefectLoop, Pounds Left and Mabu Mabu.", APPS, "/apps/", header="solid")
     page2(out, relink, "quizenshi/index.html", "Quizenshi: anime quiz battles - Loaders Studios",
-          "Anime quiz battles on Google Play. Free, with no adverts and nothing to buy in version 1.", QUIZ, "/apps/")
+          "Anime quiz battles on the App Store and Google Play. Free to play.", QUIZ, "/apps/")
     page2(out, relink, "for-business/index.html", "Software and websites for your business - Loaders Studios",
           "Loaders Studios builds booking systems, job management apps, branded apps and websites for businesses.", biz(), "/for-business/")
     page2(out, relink, "news/index.html", "News - Loaders Studios",
