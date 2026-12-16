@@ -27,6 +27,8 @@ def ver(rel):
     with open(full, "rb") as fh:
         return rel + "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
 PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.app"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stores import badges
 CH = "https://find-and-update.company-information.service.gov.uk/company/17225067"
 
 def page(path, title, description, body, theme="", scroll=False, head_extra=""):
@@ -110,13 +112,14 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "home.html"),
     home = f.read()
 # The home page is now the v2 film page (tools/v2.py). The old home stays in home.html for reference.
 
-sleep = """
+sleep = f"""
 <section class="app-hero container">
 <div>
 <h1>HomeHum</h1>
 <p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Real vacuum cleaners, white, pink and brown noise, rain and fans, playing all night with no adverts.</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds">Get it on Google Play</a><a class="button button-quiet" href="#faq">Questions answered</a></div>
-<p style="margin-top:20px;color:var(--text-soft)">Free on Google Play in the UK. No adverts, ever.</p>
+{badges("homehum", "HomeHum")}
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button button-quiet" href="#faq">Questions answered</a></div>
+<p style="margin-top:20px;color:var(--text-soft)">Free on Google Play in the UK. No adverts, ever. Coming soon to iPhone.</p>
 </div>
 <img class="shot-img" src="/assets/img/v2/homehum-home.webp" alt="HomeHum's home screen, with vacuum cleaner sounds to pick from" width="787" height="1400">
 </section>
@@ -269,14 +272,15 @@ MABU = """
 page("mabu-mabu/index.html", "Mabu Mabu - coming soon - Loaders Studios",
      "Mabu Mabu: small, chunky creatures who teach children fun facts. A quiz game for ages 7 to 10 is coming soon.", MABU, "theme-mabu")
 
-DEFECT = """
+DEFECT = f"""
 <section class="app-hero container">
 <div>
 <h1>DefectLoop</h1>
 <p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Snagging and site reports from your phone. Take the photo, say what is wrong, and send a branded PDF before you leave site.</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="https://apps.apple.com/gb/app/id6846703426">Download on the App Store</a><a class="button button-quiet" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
+{badges("defectloop", "DefectLoop")}
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button button-quiet" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
 <p style="margin-top:20px;color:var(--text-soft)">For site managers, contractors and anyone who signs off building work.</p>
-<p style="margin-top:8px;color:var(--text-soft)">On iPhone now. Android is coming soon to Google Play. <a href="mailto:hello@loadersstudios.com?subject=Tell%20me%20when%20DefectLoop%20is%20on%20Android">Email us to hear when it's out</a> (hello@loadersstudios.com).</p>
+<p style="margin-top:8px;color:var(--text-soft)">Free to download on iPhone and Android in the UK. DefectLoop Pro is an optional subscription.</p>
 </div>
 <img class="shot-img" src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop's list of snags for Block B, Level 2" width="787" height="1400">
 </section>
