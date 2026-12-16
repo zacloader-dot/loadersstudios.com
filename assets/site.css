@@ -63,6 +63,9 @@
 .mabu-cast img { width: 100%; height: auto; border-radius: 16px; display: block; }
 .mabu-cast figcaption { margin-top: 12px; }
 .mabu-cast figcaption p { color: var(--text-soft); margin-top: 4px; font-size: 0.95rem; }
+.mabu-cast figcaption .mabu-topic { color: var(--text); font-weight: 600; }
+.mabu-logo { margin: 0; line-height: 0; }
+.mabu-logo img { width: min(240px, 60vw); height: auto; }
 .theme-sleep {
   --bg: #0B1B33;
   --surface: #10294B;
