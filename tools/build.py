@@ -244,6 +244,31 @@ SLEEP_TERMS = """
 page("sleep-sounds/terms/index.html", "HomeHum terms of use - Loaders Studios",
      "Terms of use for the HomeHum app by Loaders Studios Ltd.", SLEEP_TERMS, "theme-sleep")
 
+MABU = """
+<section class="hero container">
+<h1 class="mabu-logo"><img src="/assets/img/mabu/logo.webp" width="240" height="240" alt="Mabu Mabu"></h1>
+<p class="lead">Small, chunky creatures who came a long way to learn about Earth, because it is the most interesting planet there is. Their fun-facts quiz game for children aged 7 to 10 is coming soon.</p>
+</section>
+
+<section class="section container" aria-labelledby="cast-title">
+<div class="section-head"><h2 id="cast-title">Meet the Mabus</h2></div>
+<div class="mabu-cast">
+<figure><img src="/assets/img/mabu/globb.png" width="512" height="512" alt="Globb, a small chunky creature" loading="lazy"><figcaption><h3 style="font-size:1.2rem">Globb</h3><p class="mabu-topic">Knows about: your amazing body</p><p>Cries when happy. Also when sad. Mostly just cries.</p></figcaption></figure>
+<figure><img src="/assets/img/mabu/nubby.png" width="512" height="512" alt="Nubby, a small chunky creature" loading="lazy"><figcaption><h3 style="font-size:1.2rem">Nubby</h3><p class="mabu-topic">Knows about: night and space</p><p>Overheard something at 3am and hasn't slept since.</p></figcaption></figure>
+<figure><img src="/assets/img/mabu/snoodle.png" width="512" height="512" alt="Snoodle, a small chunky creature" loading="lazy"><figcaption><h3 style="font-size:1.2rem">Snoodle</h3><p class="mabu-topic">Knows about: nature and minibeasts</p><p>Slow to arrive, impossible to forget.</p></figcaption></figure>
+<figure><img src="/assets/img/mabu/blorp.png" width="512" height="512" alt="Blorp, a small chunky creature" loading="lazy"><figcaption><h3 style="font-size:1.2rem">Blorp</h3><p class="mabu-topic">Knows about: oceans and water</p><p>Wobbles when nervous. Wobbles when confident. Just wobbles.</p></figcaption></figure>
+<figure><img src="/assets/img/mabu/chuzzo.png" width="512" height="512" alt="Chuzzo, a small chunky creature" loading="lazy"><figcaption><h3 style="font-size:1.2rem">Chuzzo</h3><p class="mabu-topic">Knows about: dinosaurs and fossils</p><p>Looks huggable. Is, in fact, huggable.</p></figcaption></figure>
+</div>
+</section>
+
+<section class="section container" aria-labelledby="parents-title">
+<div class="section-head"><h2 id="parents-title">For grown-ups</h2></div>
+<p style="max-width:60ch">Every Mabu shouts "Mabu Mabu!" when they learn something new. It means "Wow, I didn't know that!" The game will have no adverts, ever, no chat, no accounts, and nothing that asks a child for personal details. Nothing in the game asks children to buy anything. Questions? Email <a href="mailto:hello@loadersstudios.com?subject=Mabu%20Mabu">hello@loadersstudios.com</a>.</p>
+</section>
+"""
+page("mabu-mabu/index.html", "Mabu Mabu - coming soon - Loaders Studios",
+     "Mabu Mabu: small, chunky creatures who teach children fun facts. A quiz game for ages 7 to 10 is coming soon.", MABU, "theme-mabu")
+
 DEFECT = """
 <section class="app-hero container">
 <div>
