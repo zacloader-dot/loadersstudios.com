@@ -250,7 +250,7 @@ page("sleep-sounds/terms/index.html", "HomeHum terms of use - Loaders Studios",
 MABU = """
 <section class="hero container">
 <h1 class="mabu-logo"><img src="/assets/img/mabu/logo.webp" width="240" height="240" alt="Mabu Mabu"></h1>
-<p class="lead">Small, chunky creatures who came a long way to learn about Earth, because it is the most interesting planet there is. Their fun-facts quiz game for children aged 7 to 10 is coming soon.</p>
+<p class="lead">Small, chunky creatures who came a long way to learn about Earth, because it is the most interesting planet there is. Their fun-facts quiz game, with a Picture Quiz for ages 5 to 7 and a Night Quiz for ages 7 to 10, is coming soon.</p>
 <div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button" href="https://mabumabu.co.uk/">Visit the Mabu Mabu website</a></div>
 </section>
 
@@ -271,7 +271,7 @@ MABU = """
 </section>
 """
 page("mabu-mabu/index.html", "Mabu Mabu - coming soon - Loaders Studios",
-     "Mabu Mabu: small, chunky creatures who teach children fun facts. A quiz game for ages 7 to 10 is coming soon.", MABU, "theme-mabu")
+     "Mabu Mabu: small, chunky creatures who teach children fun facts. A quiz game for ages 5 to 10 is coming soon.", MABU, "theme-mabu")
 
 DEFECT = f"""
 <section class="app-hero container">
