@@ -94,7 +94,7 @@ DOORS = [
      '<div class="pic"><img src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop\'s list of snags, each with a photo and a status" loading="lazy"></div>'),
     ("d-pl", "https://poundsleft.co.uk", "Web and Google Play", "Pounds Left", "See what is left of your pay, with pension, ISA and mortgage calculators beside it.", "Open Pounds Left",
      '<span class="big" aria-hidden="true">£ left?</span>'),
-    ("d-mm", "", "Coming soon", "Mabu Mabu", "A fun-facts quiz game for children aged 7 to 10.", "",
+    ("d-mm", "", "Coming soon", "Mabu Mabu", "A fun-facts quiz game for children aged 5 to 10.", "",
      f'<div class="pic">{MABUS}</div>'),
 ]
 
