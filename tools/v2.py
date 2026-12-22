@@ -13,13 +13,13 @@ NAV = [("/studio/", "Studio"), ("/apps/", "Apps"), ("/for-business/", "For busin
 VER = lambda rel: rel
 
 
-def page2(build_out, relink, path, title, description, body, current="", header="fade"):
+def page2(build_out, relink, path, title, description, body, current="", header="fade", css=""):
     def links():
         return "".join(
             f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
     home = path == "index.html"
     script = VER('/assets/v2.js')
-    extra = ""
+    extra = f'\n<link rel="stylesheet" href="{VER(css)}">' if css else ""
     film_attr = ""
     if home:
         film_attr = f' data-film-src="{script}"'
@@ -292,7 +292,6 @@ QUIZ = f"""
 """
 
 # ---------- for business: bespoke software and websites ----------
-BIZ_MAIL = "mailto:hello@loadersstudios.com?subject=Software%20for%20my%20business"
 
 # Case studies. Leave this empty until a client's product is live AND the client has agreed to be named.
 # The "Our work" section only appears on the page once there is at least one entry. Each entry:
@@ -317,57 +316,11 @@ def case_studies():
 </section>'''
 
 
-BIZ_FAQ = [
-    ("How much does it cost?", "It depends on what you need. Branded apps on our platform are a monthly licence, so there is no big bill up front. Tell us about your business and we'll give you a clear price."),
-    ("Do you work with small businesses?", "Yes. We build for small teams who need software that fits them, not the other way round."),
-    ("What happens after it goes live?", "For apps on our platform, we host them, keep them up to date and fix anything that breaks, as part of the monthly licence."),
-    ("Can you build just a website?", "Yes. We build websites on their own, or with booking and payments built in."),
-]
-
-
 def biz():
-    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in BIZ_FAQ)
-    return f'''
-<section class="hero">
-<img class="bg" src="/film/s3.webp" alt="">
-<div class="wrap">
-<h1>Software that fits your business.</h1>
-<p class="lead">We build booking systems, job management apps and websites for businesses, shaped around how you already work.</p>
-<div class="actions"><a class="btn" href="{BIZ_MAIL}">Tell us what you need</a><a class="btn quiet" href="#build">What we build</a></div>
-</div>
-</section>
-
-<section class="band" id="build" aria-labelledby="build-title">
-<div class="wrap">
-<div class="head"><h2 id="build-title">What we build</h2></div>
-<div class="cols">
-<div class="rv"><div class="mark"></div><h3>Booking and jobs</h3><p>Customers book online, jobs go to the right person, and you see the whole day in one place.</p></div>
-<div class="rv"><div class="mark"></div><h3>Your own branded app</h3><p>An app with your name and colours, on a platform we run and keep improving.</p></div>
-<div class="rv"><div class="mark"></div><h3>Websites</h3><p>Fast, clear sites that win work, with booking built in if you want it.</p></div>
-<div class="rv"><div class="mark"></div><h3>Tools for one hard job</h3><p>Software for a task that eats your week. <a href="/defectloop/">DefectLoop</a> turns a walk round site into a report.</p></div>
-</div>
-</div>
-</section>
-
-<section class="band" aria-labelledby="how-title">
-<div class="wrap">
-<div class="head"><h2 id="how-title">How it works</h2></div>
-<div class="cards">
-<div class="card rv"><h3>We listen</h3><p>A call about how your business runs today, and where the time goes.</p></div>
-<div class="card rv"><h3>We build</h3><p>You see working screens early and often, and tell us what to change.</p></div>
-<div class="card rv"><h3>We keep it running</h3><p>We host it, update it and support it, so it never goes stale.</p></div>
-</div>
-</div>
-</section>
-{case_studies()}
-<section class="band" id="faq" aria-labelledby="faq-title">
-<div class="wrap">
-<div class="head"><h2 id="faq-title">Questions</h2></div>
-<div class="faq">{faq}</div>
-<div class="actions"><a class="btn" href="{BIZ_MAIL}">Tell us what you need</a><a class="btn quiet" href="/contact/">Other ways to reach us</a></div>
-</div>
-</section>
-'''
+    """The paper form offer, from tools/business.html. The working demo it loads is for-business/demo/."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "business.html"), encoding="utf-8") as f:
+        body = f.read()
+    return body.replace("@@DEFECTLOOP_BADGES@@", badges("defectloop", "DefectLoop")) + case_studies()
 
 
 # ---------- news ----------
@@ -405,8 +358,9 @@ def build(out, relink, ver=None):
           "Quizenshi, HomeHum, DefectLoop, Pounds Left, Postlark and Mabu Mabu.", APPS, "/apps/", header="solid")
     page2(out, relink, "quizenshi/index.html", "Quizenshi: anime quiz battles - Loaders Studios",
           "Anime quiz battles on the App Store and Google Play. Free to play.", QUIZ, "/apps/")
-    page2(out, relink, "for-business/index.html", "Software and websites for your business - Loaders Studios",
-          "Loaders Studios builds booking systems, job management apps, branded apps and websites for businesses.", biz(), "/for-business/")
+    page2(out, relink, "for-business/index.html", "Your paper form, turned into an app, £950 - Loaders Studios",
+          "Send us the sheet your team fills in. We turn it into a phone app that writes the report. £950 fixed, ten working days, no monthly fee.",
+          biz(), "/for-business/", header="solid", css="/assets/business.css")
     page2(out, relink, "news/index.html", "News - Loaders Studios",
           "What Loaders Studios has shipped, newest first.", NEWS_PAGE, "/news/", header="solid")
     page2(out, relink, "contact/index.html", "Contact - Loaders Studios",
