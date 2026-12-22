@@ -24,7 +24,7 @@
   --on-amber: #14122A;
   --shade: rgba(7, 8, 28, .82);
   --shade-soft: rgba(7, 8, 28, .25);
-  --qz: #1B1040; --hh: #0B1B33; --dl: #16181D; --pl: #13362B; --mm: #FFF3E1; --mm-ink: #241F1D; --pl-ink: #A8E6C9;
+  --qz: #1B1040; --hh: #0B1B33; --dl: #16181D; --pl: #13362B; --pk: #063F40; --mm: #FFF3E1; --mm-ink: #241F1D; --pl-ink: #A8E6C9;
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { overflow-x: clip; }
@@ -113,7 +113,7 @@ img { max-width: 100%; display: block; }
 .doors .door h3 { font-size: clamp(26px, 2.2vw, 32px); }
 .door p { margin-top: 8px; max-width: 34ch; }
 .door .go { margin-top: 16px; font-weight: 600; }
-.d-qz { background: var(--qz); } .d-hh { background: var(--hh); } .d-dl { background: var(--dl); } .d-pl { background: var(--pl); }
+.d-qz { background: var(--qz); } .d-hh { background: var(--hh); } .d-dl { background: var(--dl); } .d-pl { background: var(--pl); } .d-pk { background: var(--pk); }
 .d-mm { background: var(--mm); color: var(--mm-ink); } .d-mm::after { background: none; } .d-mm .tag { color: var(--mm-ink); }
 .d-mm > .pic { height: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .d-mm > .pic img { height: auto; width: 100%; }

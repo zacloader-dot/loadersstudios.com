@@ -94,12 +94,14 @@ DOORS = [
      '<div class="pic"><img src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop\'s list of snags, each with a photo and a status" loading="lazy"></div>'),
     ("d-pl", "https://poundsleft.co.uk", "Web and Google Play", "Pounds Left", "See what is left of your pay, with pension, ISA and mortgage calculators beside it.", "Open Pounds Left",
      '<span class="big" aria-hidden="true">£ left?</span>'),
+    ("d-pk", "/life-in-uk/", "Live on the App Store", "Postlark", "Pass the Life in the UK test. Short lessons, and free mock tests to try now.", "Take a free mock test",
+     '<div class="pic"><img src="/assets/postlark/05-map.webp" alt="A map lesson in Postlark" loading="lazy"></div>'),
     ("d-mm", "", "Coming soon", "Mabu Mabu", "A fun-facts quiz game for children aged 5 to 10.", "",
      f'<div class="pic">{MABUS}</div>'),
 ]
 
 
-STORE_KEY = {"d-qz": "quizenshi", "d-hh": "homehum", "d-dl": "defectloop", "d-pl": "poundsleft"}
+STORE_KEY = {"d-qz": "quizenshi", "d-hh": "homehum", "d-dl": "defectloop", "d-pl": "poundsleft", "d-pk": "postlark"}
 
 
 def door(c, href, tag, name, line, go, pic):
@@ -114,6 +116,7 @@ def door(c, href, tag, name, line, go, pic):
 DOORS_HTML = "".join(door(*d) for d in DOORS)
 
 NEWS = [
+    ("2026-12-17", "17 Dec 2026", "Postlark is on the App Store", "Our Life in the UK test app is live on iPhone in the UK, with 64 short lessons and timed mock tests. Free to download."),
     ("2026-12-16", "16 Dec 2026", "DefectLoop and Pounds Left are on Google Play", "DefectLoop, our snagging app, is now on Android as well as iPhone. Pounds Left, our take-home pay calculator, is out as an Android app."),
     ("2026-12-15", "15 Dec 2026", "Quizenshi 1.2 on iPhone: The Forgotten Observatory", "A new story chapter to climb, plus the optional Quizenshi Pass."),
     ("2026-12-14", "14 Dec 2026", "DefectLoop is on the App Store", "Our snagging app is live on iPhone in the UK. Free to download, with optional DefectLoop Pro."),
@@ -149,6 +152,7 @@ BEATS = [
 
 # Reuse the catalogue copy and destinations with the matching scene from the film.
 SCENES = {"d-qz": 5, "d-hh": 8, "d-dl": 3, "d-pl": 4, "d-mm": 7}
+ART = {code: f"/film/s{n}.webp" for code, n in SCENES.items()} | {"d-pk": "/assets/postlark/river.webp"}
 
 
 def feature(code, href, tag, name, line, _go, _pic):
@@ -156,7 +160,7 @@ def feature(code, href, tag, name, line, _go, _pic):
     link = f' href="{href}"' if href else ""
     arrow = '<span class="arrow" aria-hidden="true">↗</span>' if href else ""
     return f"""<{element} class="feature"{link}>
-<img src="/film/s{SCENES[code]}.webp" width="1280" height="720" loading="lazy" alt="">
+<img src="{ART[code]}" width="1280" height="720" loading="lazy" alt="">
 <div><span class="label">{tag}</span><h3>{name}</h3><p>{line}</p></div>{arrow}
 </{element}>"""
 
@@ -393,12 +397,12 @@ def build(out, relink, ver=None):
     global VER
     if ver: VER = ver
     page2(out, relink, "index.html", "Loaders Studios - building for what comes next",
-          "Loaders Studios is an independent studio in England, building apps, games and tools for what comes next. Makers of Quizenshi, HomeHum, DefectLoop and Pounds Left.",
+          "Loaders Studios is an independent studio in England, building apps, games and tools for what comes next. Makers of Quizenshi, HomeHum, DefectLoop, Pounds Left and Postlark.",
           HOME)
     page2(out, relink, "studio/index.html", "The studio - Loaders Studios",
           "Who Loaders Studios is, what we make and where we're heading.", STUDIO, "/studio/")
     page2(out, relink, "apps/index.html", "Our apps - Loaders Studios",
-          "Quizenshi, HomeHum, DefectLoop, Pounds Left and Mabu Mabu.", APPS, "/apps/", header="solid")
+          "Quizenshi, HomeHum, DefectLoop, Pounds Left, Postlark and Mabu Mabu.", APPS, "/apps/", header="solid")
     page2(out, relink, "quizenshi/index.html", "Quizenshi: anime quiz battles - Loaders Studios",
           "Anime quiz battles on the App Store and Google Play. Free to play.", QUIZ, "/apps/")
     page2(out, relink, "for-business/index.html", "Software and websites for your business - Loaders Studios",

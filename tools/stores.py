@@ -9,6 +9,7 @@ STORE = {
     "homehum": {"play": "https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds"},
     "defectloop": {"ios": "https://apps.apple.com/gb/app/defectloop-snagging-reports/id6846703426",
                    "play": "https://play.google.com/store/apps/details?id=com.loadersstudios.defectloop"},
+    "postlark": {"ios": "https://apps.apple.com/gb/app/id6847297665"},
     "poundsleft": {"play": "https://play.google.com/store/apps/details?id=com.loadersstudios.poundsleft"},
 }
 
