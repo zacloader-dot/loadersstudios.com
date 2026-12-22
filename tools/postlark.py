@@ -14,6 +14,9 @@ FAQ = [
 ]
 
 
+GUIDES = ["what-to-study", "history-dates", "government-and-law", "what-to-take"]  # tools/life-in-uk/<name>.html
+
+
 def build(out, relink, ver):
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "postlark.html"), encoding="utf-8") as f:
@@ -36,3 +39,10 @@ def build(out, relink, ver):
     path = "life-in-uk/index.html"
     with open(os.path.join(out, path), "w", encoding="utf-8") as f:
         f.write(relink(doc, path))
+    for name in GUIDES:
+        with open(os.path.join(here, "life-in-uk", name + ".html"), encoding="utf-8") as f:
+            page = f.read()
+        path = f"life-in-uk/{name}/index.html"
+        os.makedirs(os.path.join(out, os.path.dirname(path)), exist_ok=True)
+        with open(os.path.join(out, path), "w", encoding="utf-8") as f:
+            f.write(relink(page, path))
