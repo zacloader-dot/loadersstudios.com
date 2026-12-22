@@ -488,4 +488,6 @@ NOT_FOUND = """
 page("404.html", "Page not found - Loaders Studios", "Page not found.", NOT_FOUND)
 import v2
 v2.build(OUT, relink, ver)
+import postlark
+postlark.build(OUT, relink, ver)
 print("built")
