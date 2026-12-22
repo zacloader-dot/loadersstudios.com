@@ -78,7 +78,7 @@ function finish() {
     el('div', {className: 'score' + (pass ? '' : ' no')}, String(score), el('small', {textContent: 'out of 24, and you need 18'})),
     el('h2', {textContent: pass ? 'You would have passed' : `You were ${PASS - score} ${PASS - score === 1 ? 'mark' : 'marks'} short`}),
     ...bars, cta,
-    el('div', {className: 'row'}, btn(`Take mock test ${next + 1}`, 'grow', () => { start(next); toPaper(); }), share),
+    el('div', {className: 'row'}, btn(`Mock test ${next + 1}`, 'grow', () => { start(next); toPaper(); }), share),
     el('details', {}, el('summary', {textContent: 'See every answer, with the reason'}), review));
 }
 
