@@ -7,11 +7,14 @@ from stores import STORE, badges
 FAQ = [
     ("What is in the Life in the UK test?", "24 questions about British values, history, traditions and everyday life. You have 45 minutes and need 18 right answers, which is 75%."),
     ("How much does the test cost?", "It costs £50 each time you take it. You book it on GOV.UK, at least 3 days ahead."),
-    ("Are these the real test questions?", "No. The real questions are not published. We wrote these ourselves and checked every answer against the official handbook, which the test is based on."),
+    ("Are these the real test questions?", "No. The real questions are not published. We wrote these ourselves and checked every answer against the handbook, which the test is based on."),
     ("Is this mock test really free?", "Yes, all three on this page are free. There is no sign-up, and your answers stay in your browser."),
-    ("What does Postlark cost?", "It's free to download, with 13 lessons and 5 timed mocks. One payment of £6.99 unlocks everything. It is not a subscription."),
+    ("What does Postlark cost?", "It's free to download, with 13 lessons and 5 starter mocks. One payment of £6.99 unlocks everything. It is not a subscription."),
     ("Is Postlark on Android?", "Not yet. It's on iPhone today and the Android version is on its way."),
 ]
+
+
+GUIDES = ["what-to-study", "history-dates", "government-and-law", "what-to-take"]  # tools/life-in-uk/<name>.html
 
 
 def build(out, relink, ver):
@@ -36,3 +39,10 @@ def build(out, relink, ver):
     path = "life-in-uk/index.html"
     with open(os.path.join(out, path), "w", encoding="utf-8") as f:
         f.write(relink(doc, path))
+    for name in GUIDES:
+        with open(os.path.join(here, "life-in-uk", name + ".html"), encoding="utf-8") as f:
+            page = f.read()
+        path = f"life-in-uk/{name}/index.html"
+        os.makedirs(os.path.join(out, os.path.dirname(path)), exist_ok=True)
+        with open(os.path.join(out, path), "w", encoding="utf-8") as f:
+            f.write(relink(page, path))
