@@ -7,9 +7,9 @@ from stores import STORE, badges
 FAQ = [
     ("What is in the Life in the UK test?", "24 questions about British values, history, traditions and everyday life. You have 45 minutes and need 18 right answers, which is 75%."),
     ("How much does the test cost?", "It costs £50 each time you take it. You book it on GOV.UK, at least 3 days ahead."),
-    ("Are these the real test questions?", "No. The real questions are not published. We wrote these ourselves and checked every answer against the official handbook, which the test is based on."),
+    ("Are these the real test questions?", "No. The real questions are not published. We wrote these ourselves and checked every answer against the handbook, which the test is based on."),
     ("Is this mock test really free?", "Yes, all three on this page are free. There is no sign-up, and your answers stay in your browser."),
-    ("What does Postlark cost?", "It's free to download, with 13 lessons and 5 timed mocks. One payment of £6.99 unlocks everything. It is not a subscription."),
+    ("What does Postlark cost?", "It's free to download, with 13 lessons and 5 starter mocks. One payment of £6.99 unlocks everything. It is not a subscription."),
     ("Is Postlark on Android?", "Not yet. It's on iPhone today and the Android version is on its way."),
 ]
 
