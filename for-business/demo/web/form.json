@@ -1,0 +1,36 @@
+{
+  "id": "plant-visit",
+  "firm": { "name": "Example Plant Care", "brand": "#0E4A45", "accent": "#F26B21" },
+  "title": "Plant room visit sheet",
+  "report": "Plant room visit report",
+  "headline": ["site", "job", "engineer"],
+  "footer": "Demo report. Example Plant Care is a made-up firm.",
+  "sections": [
+    { "title": "The job", "fields": [
+      { "id": "site", "type": "text", "label": "Site", "required": true },
+      { "id": "job", "type": "text", "label": "Job number", "half": true },
+      { "id": "date", "type": "date", "label": "Date", "half": true, "required": true },
+      { "id": "engineer", "type": "text", "label": "Engineer", "required": true, "remember": true }
+    ] },
+    { "title": "Readings", "fields": [
+      { "id": "pressure", "type": "number", "label": "Pressure", "unit": "bar", "half": true },
+      { "id": "flow", "type": "number", "label": "Flow", "unit": "°C", "half": true },
+      { "id": "return", "type": "number", "label": "Return", "unit": "°C", "half": true },
+      { "id": "room", "type": "number", "label": "Room", "unit": "°C", "half": true }
+    ] },
+    { "title": "Checks", "fields": [
+      { "id": "access", "type": "check", "label": "Clear way in and lights working" },
+      { "id": "pumps", "type": "check", "label": "Pumps running with no odd noise" },
+      { "id": "leaks", "type": "check", "label": "No leaks at joints or valves" },
+      { "id": "insulation", "type": "check", "label": "Insulation in good order" },
+      { "id": "openings", "type": "check", "label": "Pipe openings sealed" },
+      { "id": "tidy", "type": "check", "label": "Left tidy and locked" }
+    ] },
+    { "title": "Anything else for the client", "fields": [
+      { "id": "notes", "type": "longtext", "label": "Notes" }
+    ] },
+    { "title": "Sign", "fields": [
+      { "id": "signature", "type": "signature", "label": "Engineer's signature" }
+    ] }
+  ]
+}
