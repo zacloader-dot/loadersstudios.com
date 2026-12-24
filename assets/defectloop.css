@@ -1,0 +1,17 @@
+/* DefectLoop page: the film, the sample report and the price */
+.dl-film { margin: 0; justify-self: center; width: 100%; max-width: 320px; }
+.dl-film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 28px; background: var(--midnight); box-shadow: 0 24px 60px var(--shadow-shot); }
+.dl-film video:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.dl-film figcaption { margin-top: 14px; color: var(--text-soft); font-size: 0.95rem; text-align: center; }
+.dl-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.dl-split p { max-width: 46ch; margin-top: 16px; color: var(--text-soft); font-size: 1.1rem; }
+.dl-split .button { margin-top: 24px; }
+.dl-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.dl-pages img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 16px 40px var(--shadow-shot); }
+.dl-price { width: 100%; max-width: 760px; border-collapse: collapse; }
+.dl-price caption { text-align: left; color: var(--text-soft); padding-bottom: 16px; }
+.dl-price th, .dl-price td { text-align: left; vertical-align: top; padding: 16px 20px 16px 0; border-top: 1px solid var(--line); }
+.dl-price thead th { border-top: 0; font-size: 1.2rem; }
+.dl-price tbody th { font-weight: 500; color: var(--text-soft); }
+.dl-note { max-width: 62ch; margin-top: 20px; color: var(--text-soft); }
+@media (max-width: 820px) { .dl-split { grid-template-columns: minmax(0, 1fr); gap: 32px; } }

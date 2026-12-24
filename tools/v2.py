@@ -116,6 +116,7 @@ def door(c, href, tag, name, line, go, pic):
 DOORS_HTML = "".join(door(*d) for d in DOORS)
 
 NEWS = [
+    ("2026-12-24", "24 Dec 2026", "Talk to DefectLoop", "Version 1.1 of our snagging app is out on iPhone and Android. Tap the mic, say the snag, and it fills in the room, trade and priority."),
     ("2026-12-17", "17 Dec 2026", "Postlark is on the App Store", "Our Life in the UK test app is live on iPhone in the UK, with 64 short lessons and timed mock tests. Free to download."),
     ("2026-12-16", "16 Dec 2026", "DefectLoop and Pounds Left are on Google Play", "DefectLoop, our snagging app, is now on Android as well as iPhone. Pounds Left, our take-home pay calculator, is out as an Android app."),
     ("2026-12-15", "15 Dec 2026", "Quizenshi 1.2 on iPhone: The Forgotten Observatory", "A new story chapter to climb, plus the optional Quizenshi Pass."),
