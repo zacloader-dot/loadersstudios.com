@@ -273,6 +273,13 @@ MABU = """
 page("mabu-mabu/index.html", "Mabu Mabu - coming soon - Loaders Studios",
      "Mabu Mabu: small, chunky creatures who teach children fun facts. A quiz game for ages 5 to 10 is coming soon.", MABU, "theme-mabu")
 
+# Set to False if the stores stop offering 14 days free, then rebuild. Also swap assets/defectloop/film.mp4, whose last card names the trial.
+DEFECT_TRIAL = True
+DEFECT_PRICE = "£5.99 a month or £39.99 a year" + (", after 14 days free" if DEFECT_TRIAL else "")
+DEFECT_NOTE = ("The free days are for new subscribers. Pro then renews until you cancel in the App Store or Google Play. Cancel at least 24 hours before the free days end and you pay nothing."
+               if DEFECT_TRIAL else "Pro renews until you cancel in the App Store or Google Play.")
+DEFECT_LOGO = "before you start the free days" if DEFECT_TRIAL else "before you subscribe"
+
 DEFECT = f"""
 <section class="app-hero container">
 <div>
@@ -304,13 +311,13 @@ DEFECT = f"""
 <table class="dl-price">
 <thead><tr><td></td><th scope="col">Free</th><th scope="col">DefectLoop Pro</th></tr></thead>
 <tbody>
-<tr><th scope="row">Price</th><td>£0</td><td>£5.99 a month or £39.99 a year, after 14 days free</td></tr>
+<tr><th scope="row">Price</th><td>£0</td><td>{DEFECT_PRICE}</td></tr>
 <tr><th scope="row">Reports</th><td>3 a month</td><td>Unlimited</td></tr>
 <tr><th scope="row">Your logo and signature</th><td>No</td><td>On every report</td></tr>
 <tr><th scope="row">"Made with DefectLoop" line</th><td>Yes</td><td>No</td></tr>
 </tbody>
 </table>
-<p class="dl-note">The free days are for new subscribers. Pro then renews until you cancel in the App Store or Google Play. Cancel at least 24 hours before the free days end and you pay nothing.</p>
+<p class="dl-note">{DEFECT_NOTE}</p>
 </section>
 
 <section class="section container" aria-labelledby="who-title">
@@ -322,7 +329,7 @@ DEFECT = f"""
 <div class="section-head"><h2 id="faq-title">Questions</h2></div>
 <div class="faq">
 <details><summary>Do I need an account?</summary><p>No. Open the app and start a project. Nothing to sign up to.</p></details>
-<details><summary>Can I see my logo on a report before I pay?</summary><p>Yes. Add your logo and the app shows it on a report before you start the free days.</p></details>
+<details><summary>Can I see my logo on a report before I pay?</summary><p>Yes. Add your logo and the app shows it on a report {DEFECT_LOGO}.</p></details>
 <details><summary>Is what I say sent anywhere?</summary><p>No. Your phone turns your words into text itself. Some older phones cannot do this, and on those you can type instead.</p></details>
 <details><summary>Where are my reports kept?</summary><p>On your phone, and nowhere else. A report leaves the phone only when you share it. Deleting the app deletes what is in it, so share the reports you need to keep first.</p></details>
 <details><summary>Does it work with no signal?</summary><p>Yes. Taking photos, sorting your words and making the PDF all happen on the phone.</p></details>
