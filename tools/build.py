@@ -27,6 +27,8 @@ def ver(rel):
     with open(full, "rb") as fh:
         return rel + "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
 PLAY_QUIZENSHI = "https://play.google.com/store/apps/details?id=com.quizenshi.app"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stores import badges
 CH = "https://find-and-update.company-information.service.gov.uk/company/17225067"
 
 def page(path, title, description, body, theme="", scroll=False, head_extra=""):
@@ -110,12 +112,13 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "home.html"),
     home = f.read()
 # The home page is now the v2 film page (tools/v2.py). The old home stays in home.html for reference.
 
-sleep = """
+sleep = f"""
 <section class="app-hero container">
 <div>
 <h1>HomeHum</h1>
 <p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Real vacuum cleaners, white, pink and brown noise, rain and fans, playing all night with no adverts.</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="https://apps.apple.com/gb/app/id6845997504">Download on the App Store</a><a class="button" href="https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds">Get it on Google Play</a><a class="button button-quiet" href="#faq">Questions answered</a></div>
+{badges("homehum", "HomeHum")}
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button button-quiet" href="#faq">Questions answered</a></div>
 <p style="margin-top:20px;color:var(--text-soft)">Free on the App Store and Google Play in the UK. No adverts, ever.</p>
 </div>
 <img class="shot-img" src="/assets/img/v2/homehum-home.webp" alt="HomeHum's home screen, with vacuum cleaner sounds to pick from" width="787" height="1400">
@@ -138,7 +141,7 @@ sleep = """
 <div class="section-head"><h2 id="faq-title">Questions</h2></div>
 <div class="faq">
 <details><summary>Does it keep playing with the screen off?</summary><p>Yes. It plays until you stop it or the timer ends.</p></details>
-<details><summary>Is it really free?</summary><p>Yes. The 16 free sounds stay free. HomeHum Plus is optional: 10 more sounds and bigger mixes for £1.99 a month, £12.99 a year or £24.99 once (UK prices). It is on iPhone now and comes to Android soon. See the <a href="/sleep-sounds/terms/">terms</a>.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. The 16 free sounds stay free. HomeHum Plus is optional: 10 more sounds and bigger mixes for £1.99 a month, £12.99 a year or £24.99 once (UK prices). It is on iPhone and Android. See the <a href="/sleep-sounds/terms/">terms</a>.</p></details>
 <details><summary>Does it need the internet?</summary><p>No. Every sound is in the app, so it works on a plane, in a tent or with the wifi off.</p></details>
 <details><summary>Which vacuum sounds are there?</summary><p>Four, recorded from real machines: a big cylinder vacuum, the same vacuum in use, an old upright, and a vacuum heard from the next room. Each is a long recording blended so it never clicks or jumps.</p></details>
 <details><summary>Can I use it near a baby?</summary><p>Many parents do. Put the phone across the room, never in or on the cot, and keep the volume low. The app shows the same tip.</p></details>
@@ -157,7 +160,7 @@ SLEEP_LD = """<script type="application/ld+json">
 {"@type":"MobileApplication","name":"HomeHum: Vacuum & White Noise","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","url":"https://loadersstudios.com/sleep-sounds/","installUrl":"https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Loaders Studios Ltd","url":"https://loadersstudios.com/"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does it keep playing with the screen off?","acceptedAnswer":{"@type":"Answer","text":"Yes. It plays until you stop it or the timer ends."}},
-{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 16 free sounds stay free. HomeHum Plus is optional: 10 more sounds and bigger mixes for £1.99 a month, £12.99 a year or £24.99 once (UK prices). It is on iPhone now and comes to Android soon."}},
+{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 16 free sounds stay free. HomeHum Plus is optional: 10 more sounds and bigger mixes for £1.99 a month, £12.99 a year or £24.99 once (UK prices). It is on iPhone and Android."}},
 {"@type":"Question","name":"Which vacuum sounds are there?","acceptedAnswer":{"@type":"Answer","text":"Four, recorded from real machines: a big cylinder vacuum, the same vacuum in use, an old upright, and a vacuum heard from the next room."}},
 {"@type":"Question","name":"Can I use it near a baby?","acceptedAnswer":{"@type":"Answer","text":"Many parents do. Put the phone across the room, never in or on the cot, and keep the volume low."}},
 {"@type":"Question","name":"Does it need the internet?","acceptedAnswer":{"@type":"Answer","text":"No. Every sound is in the app, so it works with the wifi off."}}
@@ -223,7 +226,7 @@ SLEEP_TERMS = """
 <p>The app plays sounds. It is not a medical device and does not diagnose or treat anything. Keep the volume at a comfortable level, and when using it for a baby, keep the volume low and the phone well away from the cot.</p>
 
 <h2>Memberships</h2>
-<p>Memberships are optional. The free sounds stay free. They are on sale on iPhone now and come to Android soon.</p>
+<p>Memberships are optional. The free sounds stay free. You buy them inside the app, through the App Store or Google Play.</p>
 <ul>
 <li><strong>Prices:</strong> £1.99 a month, £12.99 a year, or £24.99 once for life (UK prices). The price shown in the App Store or Google Play before you pay is the one that applies.</li>
 <li><strong>Paying:</strong> you buy through the App Store or Google Play, which takes the payment from your Apple Account or Google account when you confirm. We never see or keep your card or bank details.</li>
@@ -247,7 +250,8 @@ page("sleep-sounds/terms/index.html", "HomeHum terms of use - Loaders Studios",
 MABU = """
 <section class="hero container">
 <h1 class="mabu-logo"><img src="/assets/img/mabu/logo.webp" width="240" height="240" alt="Mabu Mabu"></h1>
-<p class="lead">Small, chunky creatures who came a long way to learn about Earth, because it is the most interesting planet there is. Their fun-facts quiz game for children aged 7 to 10 is coming soon.</p>
+<p class="lead">Small, chunky creatures who came a long way to learn about Earth, because it is the most interesting planet there is. Their fun-facts quiz game, with a Picture Quiz for ages 5 to 7 and a Night Quiz for ages 7 to 10, is coming soon.</p>
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button" href="https://mabumabu.co.uk/">Visit the Mabu Mabu website</a></div>
 </section>
 
 <section class="section container" aria-labelledby="cast-title">
@@ -267,23 +271,53 @@ MABU = """
 </section>
 """
 page("mabu-mabu/index.html", "Mabu Mabu - coming soon - Loaders Studios",
-     "Mabu Mabu: small, chunky creatures who teach children fun facts. A quiz game for ages 7 to 10 is coming soon.", MABU, "theme-mabu")
+     "Mabu Mabu: small, chunky creatures who teach children fun facts. A quiz game for ages 5 to 10 is coming soon.", MABU, "theme-mabu")
 
-DEFECT = """
+# Set to False if the stores stop offering 14 days free, then rebuild. Also swap assets/defectloop/film.mp4, whose last card names the trial.
+DEFECT_TRIAL = True
+DEFECT_PRICE = "£5.99 a month or £39.99 a year" + (", after 14 days free" if DEFECT_TRIAL else "")
+DEFECT_NOTE = ("The free days are for new subscribers. Pro then renews until you cancel in the App Store or Google Play. Cancel at least 24 hours before the free days end and you pay nothing."
+               if DEFECT_TRIAL else "Pro renews until you cancel in the App Store or Google Play.")
+DEFECT_LOGO = "before you start the free days" if DEFECT_TRIAL else "before you subscribe"
+
+DEFECT = f"""
 <section class="app-hero container">
 <div>
 <h1>DefectLoop</h1>
-<p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Snagging and site reports from your phone. Take the photo, say what is wrong, and send a branded PDF before you leave site.</p>
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="button" href="https://apps.apple.com/gb/app/id6846703426">Download on the App Store</a><a class="button button-quiet" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
-<p style="margin-top:20px;color:var(--text-soft)">For site managers, contractors and anyone who signs off building work.</p>
-<p style="margin-top:8px;color:var(--text-soft)">On iPhone now. Android is coming soon to Google Play. <a href="mailto:hello@loadersstudios.com?subject=Tell%20me%20when%20DefectLoop%20is%20on%20Android">Email us to hear when it's out</a> (hello@loadersstudios.com).</p>
+<p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Say the snag, take the photo, and send a finished PDF report before you leave site.</p>
+{badges("defectloop", "DefectLoop")}
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button button-quiet" href="#report">See a sample report</a><a class="button button-quiet" href="#price">See the price</a></div>
+<p style="margin-top:20px;color:var(--text-soft)">3 reports a month free, on iPhone and Android in the UK.</p>
 </div>
-<img class="shot-img" src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop's list of snags for Block B, Level 2" width="787" height="1400">
+<figure class="dl-film"><video controls playsinline preload="none" width="720" height="1280" poster="{ver('/assets/defectloop/poster.webp')}" aria-label="DefectLoop film: a snag spoken into the app, circled on a photo and turned into a PDF report"><source src="{ver('/assets/defectloop/film.mp4')}" type="video/mp4"></video><figcaption>25 seconds, from snag to PDF</figcaption></figure>
 </section>
 
 <section class="section container" aria-labelledby="screens-title">
-<div class="section-head"><h2 id="screens-title">Inside the app</h2></div>
-<div class="screens"><figure><img src="/assets/img/v2/defectloop-list.webp" alt="A list of snags, each with a photo, location and status" width="787" height="1400" loading="lazy"><figcaption>Every snag in one list</figcaption></figure><figure><img src="/assets/img/v2/defectloop-draw.webp" alt="Drawing an arrow on a photo of a snag" width="787" height="1400" loading="lazy"><figcaption>Mark up the photo</figcaption></figure><figure><img src="/assets/img/v2/defectloop-report.webp" alt="The report preview before it is shared as a PDF" width="787" height="1400" loading="lazy"><figcaption>Share the report as a PDF</figcaption></figure></div>
+<div class="section-head"><h2 id="screens-title">One screen for each snag</h2></div>
+<div class="screens"><figure><img src="{ver('/assets/defectloop/talk.webp')}" alt="The new snag screen filled in from the spoken words: gap around the waste pipe, utility, mastic and sealant, high priority" width="787" height="1521" loading="lazy"><figcaption>Tap the mic and talk. The title, room, trade and priority fill in.</figcaption></figure><figure><img src="{ver('/assets/defectloop/circle.webp')}" alt="A red circle drawn round the gap on a photo of the waste pipe" width="787" height="1521" loading="lazy"><figcaption>Circle it on the photo, so nobody has to guess.</figcaption></figure><figure><img src="{ver('/assets/defectloop/list.webp')}" alt="The list of snags for the plot, each with a photo, room, trade and status" width="787" height="1521" loading="lazy"><figcaption>Do the next room, then tap Make report.</figcaption></figure></div>
+</section>
+
+<section class="section container" id="report" aria-labelledby="report-title">
+<div class="dl-split">
+<div><h2 id="report-title">Read a finished report</h2>
+<p>The app made this one: a summary, a table of what each trade has left, every snag with its photos, and a signature at the end. The job and the company are made up.</p>
+<a class="button" href="{ver('/assets/defectloop/sample-report.pdf')}">Open the sample report (PDF, 5 pages)</a></div>
+<div class="dl-pages"><img src="{ver('/assets/defectloop/page-1.webp')}" alt="Page one of the sample report, with a company logo, a summary and a table of snags by trade" width="760" height="1075" loading="lazy"><img src="{ver('/assets/defectloop/page-2.webp')}" alt="Page two of the sample report, with two snags and their marked-up photos" width="760" height="1075" loading="lazy"></div>
+</div>
+</section>
+
+<section class="section container" id="price" aria-labelledby="price-title">
+<div class="section-head"><h2 id="price-title">What it costs</h2></div>
+<table class="dl-price">
+<thead><tr><td></td><th scope="col">Free</th><th scope="col">DefectLoop Pro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Price</th><td>£0</td><td>{DEFECT_PRICE}</td></tr>
+<tr><th scope="row">Reports</th><td>3 a month</td><td>Unlimited</td></tr>
+<tr><th scope="row">Your logo and signature</th><td>No</td><td>On every report</td></tr>
+<tr><th scope="row">"Made with DefectLoop" line</th><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>
+<p class="dl-note">{DEFECT_NOTE}</p>
 </section>
 
 <section class="section container" aria-labelledby="who-title">
@@ -291,18 +325,12 @@ DEFECT = """
 <p style="max-width:60ch;color:var(--text-soft);font-size:1.1rem">DefectLoop is made by Loaders Studios, founded by Zac Loader. Zac has spent his career in UK construction, in site management, engineering, project management and design, so DefectLoop is built around how snagging really happens on site.</p>
 </section>
 
-<section class="section container" aria-label="What you get">
-<div class="features">
-<div><h2 style="font-size:1.3rem">Say it, do not type it</h2><p>Speak or type one sentence. The app sorts it into a title, a location, a trade and a priority, with no signal needed.</p></div>
-<div><h2 style="font-size:1.3rem">Mark up the photo</h2><p>Draw an arrow, a circle or a box on the photo so nobody has to guess what you mean.</p></div>
-<div><h2 style="font-size:1.3rem">A report that looks like yours</h2><p>Your logo, your contact lines and your signature on a clean PDF, shared from your own email.</p></div>
-</div>
-</section>
-
 <section class="section container" id="faq" aria-labelledby="faq-title">
 <div class="section-head"><h2 id="faq-title">Questions</h2></div>
 <div class="faq">
 <details><summary>Do I need an account?</summary><p>No. Open the app and start a project. Nothing to sign up to.</p></details>
+<details><summary>Can I see my logo on a report before I pay?</summary><p>Yes. Add your logo and the app shows it on a report {DEFECT_LOGO}.</p></details>
+<details><summary>Is what I say sent anywhere?</summary><p>No. Your phone turns your words into text itself. Some older phones cannot do this, and on those you can type instead.</p></details>
 <details><summary>Where are my reports kept?</summary><p>On your phone, and nowhere else. A report leaves the phone only when you share it. Deleting the app deletes what is in it, so share the reports you need to keep first.</p></details>
 <details><summary>Does it work with no signal?</summary><p>Yes. Taking photos, sorting your words and making the PDF all happen on the phone.</p></details>
 <details><summary>Does it tell me whether work meets the regulations?</summary><p>No. It records what you saw and said. Judging the work is your job.</p></details>
@@ -315,13 +343,14 @@ DEFECT = """
 <p><a href="/defectloop/privacy/">Privacy policy</a> and <a href="/defectloop/terms/">terms of use</a> for the app.</p>
 </section>
 """
-page("defectloop/index.html", "DefectLoop - Loaders Studios",
-     "Snagging and site reports from your phone: photo, voice, a branded PDF. No account, and your reports stay on your phone.", DEFECT)
+page("defectloop/index.html", "DefectLoop: snagging reports from your phone - Loaders Studios",
+     "Say the snag, circle it on the photo and send a PDF snagging report before you leave site. 3 reports a month free on iPhone and Android.", DEFECT,
+     head_extra=f'<link rel="stylesheet" href="{ver("/assets/defectloop.css")}">')
 
 DEFECT_PRIVACY = """
 <article class="legal container">
 <h1>DefectLoop: privacy policy</h1>
-<p class="updated">Last updated <time datetime="2026-12-15">15 December 2026</time></p>
+<p class="updated">Last updated <time datetime="2026-12-22">22 December 2026</time></p>
 
 <h2>Who we are</h2>
 <p>The DefectLoop app is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). We are registered with the Information Commissioner's Office (registration ZC310438). For anything about your data, email <a href="mailto:support@loadersstudios.com?subject=DefectLoop%20privacy">support@loadersstudios.com</a>.</p>
@@ -335,7 +364,7 @@ DEFECT_PRIVACY = """
 </ul>
 
 <h2>What the app uses on your phone</h2>
-<p>The camera and your photo library are used only when you add a photo to an entry or choose a logo. The app does not record sound: when you dictate, your phone's own keyboard turns your speech into text, under your phone maker's privacy policy.</p>
+<p>The camera and your photo library are used only when you add a photo to an entry or choose a logo. When you tap the microphone, DefectLoop uses your phone's own on-device speech recognition to turn what you say into text. The app asks for microphone and speech recognition permission for this. Speech is processed on your phone: DefectLoop does not send your voice or words to us or to any cloud service, and does not keep any audio. If your phone cannot recognise speech on the device, the app asks you to type instead. You can also use your keyboard's own dictation, under your phone maker's privacy policy.</p>
 
 <h2>Phone backups</h2>
 <p>Your phone's own backup or transfer settings, such as iCloud backup or moving to a new phone, may affect whether copies of DefectLoop's data exist. Apple and Google run those under their own privacy policies; we cannot see them. DefectLoop has no project backup of its own, and Restore purchases brings back Pro only, not your projects.</p>
@@ -371,7 +400,7 @@ page("defectloop/privacy/index.html", "DefectLoop privacy policy - Loaders Studi
 DEFECT_TERMS = """
 <article class="legal container">
 <h1>DefectLoop: terms of use</h1>
-<p class="updated">Last updated <time datetime="2026-12-15">15 December 2026</time></p>
+<p class="updated">Last updated <time datetime="2026-12-22">22 December 2026</time></p>
 
 <h2>Who we are</h2>
 <p>The DefectLoop app is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). Contact us at <a href="mailto:support@loadersstudios.com?subject=DefectLoop">support@loadersstudios.com</a>.</p>
@@ -383,7 +412,7 @@ DEFECT_TERMS = """
 <p>The free version allows 3 reports in each calendar month. A report counts the first time you open Share or Email for it, even if you then cancel on that screen. Previews never count, and sending the same report again does not count. Starting a new visit makes a new report. Unused free reports do not carry over to the next month.</p>
 
 <h2>DefectLoop Pro</h2>
-<p>DefectLoop Pro is a subscription sold through Google Play (Android) or the App Store (iPhone) at the price shown in the app before you buy. Monthly and yearly plans renew automatically until you cancel; payment is taken by the store when you confirm the purchase and at each renewal. You can cancel at any time in the Play Store (Payments and subscriptions) or on iPhone in Settings, then your name, then Subscriptions, at least 24 hours before the period ends; Pro stays on until the end of the period you have paid for. Refunds are handled under Google Play's or Apple's refund policy; you can also email <a href="mailto:support@loadersstudios.com?subject=DefectLoop%20Pro">support@loadersstudios.com</a> with your order number. Deleting the app does not cancel a subscription. Restore purchases brings back Pro on a new phone; it does not bring back projects. If Pro ends, your reports stay on your phone, reports you have already sent can still be sent again, and new reports no longer carry your logo and signature.</p>
+<p>DefectLoop Pro is a subscription sold through Google Play (Android) or the App Store (iPhone) at the price shown in the app before you buy. Monthly and yearly plans renew automatically until you cancel; payment is taken by the store when you confirm the purchase and at each renewal. Where the store offers a free trial (for example 14 days free), you are not charged during the free days, and the first payment is taken when the trial ends unless you cancel at least 24 hours before it ends. A free trial is available once per person or store account, as the store decides. You can cancel at any time in the Play Store (Payments and subscriptions) or on iPhone in Settings, then your name, then Subscriptions, at least 24 hours before the period ends; Pro stays on until the end of the period you have paid for. Refunds are handled under Google Play's or Apple's refund policy; you can also email <a href="mailto:support@loadersstudios.com?subject=DefectLoop%20Pro">support@loadersstudios.com</a> with your order number. Deleting the app does not cancel a subscription. Restore purchases brings back Pro on a new phone; it does not bring back projects. If Pro ends, your reports stay on your phone, reports you have already sent can still be sent again, and new reports no longer carry your logo and signature.</p>
 <p>If you got DefectLoop from the App Store, Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User Licence Agreement</a> also applies. Apple is not responsible for the app or for support; contact us instead.</p>
 
 <h2>Your reports are yours</h2>
@@ -432,7 +461,7 @@ page("privacy/index.html", "Website privacy - Loaders Studios", "Privacy notice 
 POSTLARK_PRIVACY = """
 <article class="legal container">
 <h1>Postlark: privacy policy</h1>
-<p class="updated">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+<p class="updated">Last updated <time datetime="2026-12-16">16 December 2026</time></p>
 
 <h2>Who we are</h2>
 <p>Postlark: Life in the UK Test is made by Loaders Studios Ltd, a company registered in England and Wales (company number 17225067). We are registered with the Information Commissioner's Office (registration ZC310438). If you have a question about your information, email <a href="mailto:support@loadersstudios.com?subject=Postlark%20privacy">support@loadersstudios.com</a>.</p>
@@ -445,17 +474,17 @@ POSTLARK_PRIVACY = """
 </ul>
 
 <h2>Your progress</h2>
-<p>The app saves your place on your phone or tablet, so you can come back to a question and see what to practise next. It keeps your answers, results, questions to try again, chapter progress, dates, streaks, points, stamps and settings. It also remembers how many free mock tests you have used.</p>
-<p>We cannot see or recover this information. It stays on your device until the app replaces an older result, you clear the app's storage or you uninstall the app. Clearing storage removes all your progress. Android backup is switched off.</p>
+<p>The app saves your place on your phone or tablet, so you can come back to a lesson or question and see what to study next. It keeps your lesson progress, review dates, answers, results, questions to try again, dates, streaks, points, stamps and settings. It also remembers how many free mock tests you have used.</p>
+<p>We cannot see or recover this information. It stays on your device until the app replaces an older result, you clear the app's storage or you uninstall the app. Deleting the app or clearing its storage removes all your progress. Android backup is switched off. On iPhone, your device backup may include the app's data, under your own Apple account.</p>
 
 <h2>Listening</h2>
-<p>The recordings come with the app. If you play a chapter with the screen off, Android can show its title, reader and playback controls on your lock screen, so someone looking at that screen might see what you are listening to. The app does not use your microphone.</p>
+<p>The recordings come with the app. If you play a lesson or unit with the screen off, your phone can show its title, reader and playback controls on the lock screen, so someone looking at that screen might see what you are listening to. The app does not use your microphone.</p>
 
 <h2>Sharing a result</h2>
 <p>If you choose Share result, your device opens its sharing screen. The message includes the daily challenge number, your score, a line of coloured squares showing which answers you got right, and your streak. It leaves out the questions and the answers you chose. You decide whether to send it and which app to use. That app handles anything you send under its own privacy policy. We do not receive a copy.</p>
 
-<h2>Google Play and payments</h2>
-<p>Purchases are switched off in this version, and we do not ask for payment details. Google Play handles installs and updates under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<h2>App stores and payments</h2>
+<p>Postlark is free to download. Full access is an optional one-off in-app purchase. On iPhone the App Store takes the payment, and on Android Google Play does. We never see, receive or keep your card or bank details. The app asks the store on your device whether you own Full access, and we keep no record of the purchase. Apple handles installs, updates and purchases under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>, and Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. For a refund, ask the store you bought from.</p>
 
 <h2>Emails to us</h2>
 <p>If you email us, we receive your address and anything you include, and we use it only to reply and help you with the app. Our lawful basis is our legitimate interest in answering support requests. We delete support emails 12 months after the last message. Please leave out identity documents, immigration paperwork and test booking details. We do not need them to help you.</p>
@@ -483,4 +512,6 @@ NOT_FOUND = """
 page("404.html", "Page not found - Loaders Studios", "Page not found.", NOT_FOUND)
 import v2
 v2.build(OUT, relink, ver)
+import postlark
+postlark.build(OUT, relink, ver)
 print("built")
