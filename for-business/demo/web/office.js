@@ -13,14 +13,15 @@ export function officeApp(root, { form: current, api, save }) {
   const count = el("p"), tabs = el("div", { className: "tabs", role: "tablist" }), pane = el("div", { className: "pane" });
   root.classList.add("office"); root.replaceChildren(el("header", {}, el("h1", {}, current.firm.name), count), tabs, pane);
   root.style.setProperty("--brand", current.firm.brand); root.style.setProperty("--go", current.firm.accent);
-  let data = [], tab = "work", open = null, find = "", filter = "live", seen = null;
+  let data = [], tab = "work", open = null, find = "", filter = "live", seen = null, saves = 0;
   const said = el("p", { className: "err", role: "alert" });
 
   const jobs = () => data.flatMap(r => faults(r.form, r.sheet).map(f => ({ ...f, r, key: r.sheet.id + f.field, status: "new", pence: null, ...r.work?.[f.field] })));
   const hit = (...t) => t.join(" ").toLowerCase().includes(find.trim().toLowerCase());
 
   async function refresh() {
-    try { data = (await api.sheets()).sheets; said.textContent = ""; } catch (e) { said.textContent = e.message; }
+    const before = saves;
+    try { const got = (await api.sheets()).sheets; if (before !== saves) return refresh(); data = got; said.textContent = ""; } catch (e) { said.textContent = e.message; }
     const keys = jobs().map(j => j.key), fresh = seen ? keys.filter(k => !seen.has(k)) : []; seen = new Set([...(seen || []), ...keys]);
     // Don't redraw under somebody who is typing.
     if (!pane.contains(document.activeElement) || !/INPUT|SELECT/.test(document.activeElement.tagName)) draw(fresh); else heads();
@@ -57,7 +58,9 @@ export function officeApp(root, { form: current, api, save }) {
     const v = j.r.sheet.values, err = el("p", { className: "err", role: "alert" });
     const store = async part => {
       const next = { status: j.status, pence: j.pence, ...part };
-      try { await api.setWork({ sheet: j.r.sheet.id, field: j.field, ...next }); Object.assign(j, next); (j.r.work ||= {})[j.field] = next; err.textContent = ""; }
+      try { await api.setWork({ sheet: j.r.sheet.id, field: j.field, ...next }); saves++; Object.assign(j, next);
+        for (const r of new Set([j.r, ...data.filter(r => r.sheet.id === j.r.sheet.id)])) (r.work ||= {})[j.field] = next; // a refresh may have replaced the list since this row was drawn
+        err.textContent = ""; }
       catch (e) { err.textContent = "Not saved. " + e.message; }
       status.value = j.status; row.classList.toggle("off", ["done", "no"].includes(j.status)); changed();
     };
