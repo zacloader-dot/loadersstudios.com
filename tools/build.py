@@ -273,22 +273,51 @@ MABU = """
 page("mabu-mabu/index.html", "Mabu Mabu - coming soon - Loaders Studios",
      "Mabu Mabu: small, chunky creatures who teach children fun facts. A quiz game for ages 5 to 10 is coming soon.", MABU, "theme-mabu")
 
+# Set to False if the stores stop offering 14 days free, then rebuild. Also swap assets/defectloop/film.mp4, whose last card names the trial.
+DEFECT_TRIAL = True
+DEFECT_PRICE = "£5.99 a month or £39.99 a year" + (", after 14 days free" if DEFECT_TRIAL else "")
+DEFECT_NOTE = ("The free days are for new subscribers. Pro then renews until you cancel in the App Store or Google Play. Cancel at least 24 hours before the free days end and you pay nothing."
+               if DEFECT_TRIAL else "Pro renews until you cancel in the App Store or Google Play.")
+DEFECT_LOGO = "before you start the free days" if DEFECT_TRIAL else "before you subscribe"
+
 DEFECT = f"""
 <section class="app-hero container">
 <div>
 <h1>DefectLoop</h1>
-<p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Snagging and site reports from your phone. Take the photo, say what is wrong, and send a branded PDF before you leave site.</p>
+<p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Say the snag, take the photo, and send a finished PDF report before you leave site.</p>
 {badges("defectloop", "DefectLoop")}
-<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button button-quiet" href="#faq">Questions answered</a><a class="button button-quiet" href="mailto:support@loadersstudios.com?subject=DefectLoop">Email us</a></div>
-<p style="margin-top:20px;color:var(--text-soft)">For site managers, contractors and anyone who signs off building work.</p>
-<p style="margin-top:8px;color:var(--text-soft)">Free to download on iPhone and Android in the UK. DefectLoop Pro is an optional subscription.</p>
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button button-quiet" href="#report">See a sample report</a><a class="button button-quiet" href="#price">See the price</a></div>
+<p style="margin-top:20px;color:var(--text-soft)">3 reports a month free, on iPhone and Android in the UK.</p>
 </div>
-<img class="shot-img" src="/assets/img/v2/defectloop-list.webp" alt="DefectLoop's list of snags for Block B, Level 2" width="787" height="1400">
+<figure class="dl-film"><video controls playsinline preload="none" width="720" height="1280" poster="{ver('/assets/defectloop/poster.webp')}" aria-label="DefectLoop film: a snag spoken into the app, circled on a photo and turned into a PDF report"><source src="{ver('/assets/defectloop/film.mp4')}" type="video/mp4"></video><figcaption>25 seconds, from snag to PDF</figcaption></figure>
 </section>
 
 <section class="section container" aria-labelledby="screens-title">
-<div class="section-head"><h2 id="screens-title">Inside the app</h2></div>
-<div class="screens"><figure><img src="/assets/img/v2/defectloop-list.webp" alt="A list of snags, each with a photo, location and status" width="787" height="1400" loading="lazy"><figcaption>Every snag in one list</figcaption></figure><figure><img src="/assets/img/v2/defectloop-draw.webp" alt="Drawing an arrow on a photo of a snag" width="787" height="1400" loading="lazy"><figcaption>Mark up the photo</figcaption></figure><figure><img src="/assets/img/v2/defectloop-report.webp" alt="The report preview before it is shared as a PDF" width="787" height="1400" loading="lazy"><figcaption>Share the report as a PDF</figcaption></figure></div>
+<div class="section-head"><h2 id="screens-title">One screen for each snag</h2></div>
+<div class="screens"><figure><img src="{ver('/assets/defectloop/talk.webp')}" alt="The new snag screen filled in from the spoken words: gap around the waste pipe, utility, mastic and sealant, high priority" width="787" height="1521" loading="lazy"><figcaption>Tap the mic and talk. The title, room, trade and priority fill in.</figcaption></figure><figure><img src="{ver('/assets/defectloop/circle.webp')}" alt="A red circle drawn round the gap on a photo of the waste pipe" width="787" height="1521" loading="lazy"><figcaption>Circle it on the photo, so nobody has to guess.</figcaption></figure><figure><img src="{ver('/assets/defectloop/list.webp')}" alt="The list of snags for the plot, each with a photo, room, trade and status" width="787" height="1521" loading="lazy"><figcaption>Do the next room, then tap Make report.</figcaption></figure></div>
+</section>
+
+<section class="section container" id="report" aria-labelledby="report-title">
+<div class="dl-split">
+<div><h2 id="report-title">Read a finished report</h2>
+<p>The app made this one: a summary, a table of what each trade has left, every snag with its photos, and a signature at the end. The job and the company are made up.</p>
+<a class="button" href="{ver('/assets/defectloop/sample-report.pdf')}">Open the sample report (PDF, 5 pages)</a></div>
+<div class="dl-pages"><img src="{ver('/assets/defectloop/page-1.webp')}" alt="Page one of the sample report, with a company logo, a summary and a table of snags by trade" width="760" height="1075" loading="lazy"><img src="{ver('/assets/defectloop/page-2.webp')}" alt="Page two of the sample report, with two snags and their marked-up photos" width="760" height="1075" loading="lazy"></div>
+</div>
+</section>
+
+<section class="section container" id="price" aria-labelledby="price-title">
+<div class="section-head"><h2 id="price-title">What it costs</h2></div>
+<table class="dl-price">
+<thead><tr><td></td><th scope="col">Free</th><th scope="col">DefectLoop Pro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Price</th><td>£0</td><td>{DEFECT_PRICE}</td></tr>
+<tr><th scope="row">Reports</th><td>3 a month</td><td>Unlimited</td></tr>
+<tr><th scope="row">Your logo and signature</th><td>No</td><td>On every report</td></tr>
+<tr><th scope="row">"Made with DefectLoop" line</th><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>
+<p class="dl-note">{DEFECT_NOTE}</p>
 </section>
 
 <section class="section container" aria-labelledby="who-title">
@@ -296,18 +325,12 @@ DEFECT = f"""
 <p style="max-width:60ch;color:var(--text-soft);font-size:1.1rem">DefectLoop is made by Loaders Studios, founded by Zac Loader. Zac has spent his career in UK construction, in site management, engineering, project management and design, so DefectLoop is built around how snagging really happens on site.</p>
 </section>
 
-<section class="section container" aria-label="What you get">
-<div class="features">
-<div><h2 style="font-size:1.3rem">Say it, do not type it</h2><p>Speak or type one sentence. The app sorts it into a title, a location, a trade and a priority, with no signal needed.</p></div>
-<div><h2 style="font-size:1.3rem">Mark up the photo</h2><p>Draw an arrow, a circle or a box on the photo so nobody has to guess what you mean.</p></div>
-<div><h2 style="font-size:1.3rem">A report that looks like yours</h2><p>Your logo, your contact lines and your signature on a clean PDF, shared from your own email.</p></div>
-</div>
-</section>
-
 <section class="section container" id="faq" aria-labelledby="faq-title">
 <div class="section-head"><h2 id="faq-title">Questions</h2></div>
 <div class="faq">
 <details><summary>Do I need an account?</summary><p>No. Open the app and start a project. Nothing to sign up to.</p></details>
+<details><summary>Can I see my logo on a report before I pay?</summary><p>Yes. Add your logo and the app shows it on a report {DEFECT_LOGO}.</p></details>
+<details><summary>Is what I say sent anywhere?</summary><p>No. Your phone turns your words into text itself. Some older phones cannot do this, and on those you can type instead.</p></details>
 <details><summary>Where are my reports kept?</summary><p>On your phone, and nowhere else. A report leaves the phone only when you share it. Deleting the app deletes what is in it, so share the reports you need to keep first.</p></details>
 <details><summary>Does it work with no signal?</summary><p>Yes. Taking photos, sorting your words and making the PDF all happen on the phone.</p></details>
 <details><summary>Does it tell me whether work meets the regulations?</summary><p>No. It records what you saw and said. Judging the work is your job.</p></details>
@@ -320,8 +343,9 @@ DEFECT = f"""
 <p><a href="/defectloop/privacy/">Privacy policy</a> and <a href="/defectloop/terms/">terms of use</a> for the app.</p>
 </section>
 """
-page("defectloop/index.html", "DefectLoop - Loaders Studios",
-     "Snagging and site reports from your phone: photo, voice, a branded PDF. No account, and your reports stay on your phone.", DEFECT)
+page("defectloop/index.html", "DefectLoop: snagging reports from your phone - Loaders Studios",
+     "Say the snag, circle it on the photo and send a PDF snagging report before you leave site. 3 reports a month free on iPhone and Android.", DEFECT,
+     head_extra=f'<link rel="stylesheet" href="{ver("/assets/defectloop.css")}">')
 
 DEFECT_PRIVACY = """
 <article class="legal container">
