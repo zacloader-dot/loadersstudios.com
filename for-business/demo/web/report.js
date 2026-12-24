@@ -65,7 +65,7 @@ export async function makePdf(form, sheet, photoUrl) {
     if (f.urgency) { text("Needs doing: " + URGENCY[f.urgency].toLowerCase(), L, y, 11, 0, bad); y += 6; }
     para(f.note, L, W); y += 2;
     const pics = []; for (const id of f.photos) { const i = await load(await photoUrl(id)); const w = 84, h = Math.min(80, w * i.naturalHeight / i.naturalWidth); pics.push({ i, w: h * i.naturalWidth / i.naturalHeight, h }); }
-    for (let k = 0; k < pics.length; k += 2) { const row = pics.slice(k, k + 2), h = Math.max(...row.map(p => p.h)); need(h + 5); row.forEach((p, j) => d.addImage(asJpeg(p.i), "JPEG", L + j * 90, y, p.w, p.h)); y += h + 5; }
+    for (let k = 0; k < pics.length; k += 2) { const row = pics.slice(k, k + 2), h = Math.max(...row.map(p => p.h)); need(h); row.forEach((p, j) => d.addImage(asJpeg(p.i), "JPEG", L + j * 90, y, p.w, p.h)); y += h + 5; }
     y += 7;
   }
   for (const f of all.filter(f => f.type === "longtext" && v[f.id])) { need(18); text(f.label, L, y, 13, 1); y += 7; para(v[f.id], L, W); y += 7; }
