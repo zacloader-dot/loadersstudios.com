@@ -359,8 +359,8 @@ def build(out, relink, ver=None):
           "Quizenshi, HomeHum, DefectLoop, Pounds Left, Postlark and Mabu Mabu.", APPS, "/apps/", header="solid")
     page2(out, relink, "quizenshi/index.html", "Quizenshi: anime quiz battles - Loaders Studios",
           "Anime quiz battles on the App Store and Google Play. Free to play.", QUIZ, "/apps/")
-    page2(out, relink, "for-business/index.html", "Your paper form, turned into an app, £950 - Loaders Studios",
-          "Send us the sheet your team fills in. We turn it into a phone app that writes the report. £950 fixed, ten working days, no monthly fee.",
+    page2(out, relink, "for-business/index.html", "Your visit sheet on every phone, £29 a month - Loaders Studios",
+          "We put your own visit sheet on your engineers' phones. Reports land in your office and every fault goes on a list to quote. £295 to start, then £29 a month.",
           biz(), "/for-business/", header="solid", css="/assets/business.css")
     page2(out, relink, "news/index.html", "News - Loaders Studios",
           "What Loaders Studios has shipped, newest first.", NEWS_PAGE, "/news/", header="solid")
