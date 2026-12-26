@@ -274,7 +274,7 @@ page("mabu-mabu/index.html", "Mabu Mabu - coming soon - Loaders Studios",
      "Mabu Mabu: small, chunky creatures who teach children fun facts. A quiz game for ages 5 to 10 is coming soon.", MABU, "theme-mabu")
 
 # Set to False if the stores stop offering 14 days free, then rebuild. Also swap assets/defectloop/film.mp4, whose last card names the trial.
-DEFECT_TRIAL = True
+DEFECT_TRIAL = False
 DEFECT_PRICE = "£5.99 a month or £39.99 a year" + (", after 14 days free" if DEFECT_TRIAL else "")
 DEFECT_NOTE = ("The free days are for new subscribers. Pro then renews until you cancel in the App Store or Google Play. Cancel at least 24 hours before the free days end and you pay nothing."
                if DEFECT_TRIAL else "Pro renews until you cancel in the App Store or Google Play.")
