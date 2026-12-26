@@ -16,9 +16,9 @@ FAQ = [
 
 GUIDES = ["study-plan", "what-to-study", "history-dates", "government-and-law", "what-to-take"]  # tools/life-in-uk/<name>.html
 
-# The app costs £4.99 from 5 to 31 January 2027 (UK time), booked in App Store Connect. The pages change by themselves, both ways.
+# The app costs £4.99 from 5 to 31 January 2027 (from 08:00 UK, when Apple may switch), booked in App Store Connect. The pages change by themselves, both ways.
 OLD_PRICE = "<b>£6.99 once</b>"
-SALE = """<script>if(Date.now()>=Date.UTC(2027,0,5)&&Date.now()<Date.UTC(2027,1,1))document.querySelectorAll('.now-price').forEach(e=>e.textContent='£4.99 once until 31 January')</script>
+SALE = """<script>if(Date.now()>=Date.UTC(2027,0,5,8)&&Date.now()<Date.UTC(2027,1,1))document.querySelectorAll('.now-price').forEach(e=>e.textContent='£4.99 once until 31 January')</script>
 </body>"""
 
 
