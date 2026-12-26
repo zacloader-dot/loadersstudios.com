@@ -9,18 +9,28 @@ FAQ = [
     ("How much does the test cost?", "It costs £50 each time you take it. You book it on GOV.UK, at least 3 days ahead."),
     ("Are these the real test questions?", "No. The real questions are not published. We wrote these ourselves and checked every answer against the handbook, which the test is based on."),
     ("Is this mock test really free?", "Yes, all three on this page are free. There is no sign-up, and your answers stay in your browser."),
-    ("What does Postlark cost?", "It's free to download, with 13 lessons and 5 starter mocks. One payment of £6.99 unlocks everything. It is not a subscription."),
+    ("What does Postlark cost?", "It's free to download, with 13 lessons and 5 starter mocks. One payment of £6.99 unlocks everything, or £4.99 from 5 to 31 January 2027. It is not a subscription."),
     ("Is Postlark on Android?", "Not yet. It's on iPhone today and the Android version is on its way."),
 ]
 
 
-GUIDES = ["what-to-study", "history-dates", "government-and-law", "what-to-take"]  # tools/life-in-uk/<name>.html
+GUIDES = ["study-plan", "what-to-study", "history-dates", "government-and-law", "what-to-take"]  # tools/life-in-uk/<name>.html
+
+# The app costs £4.99 from 5 to 31 January 2027 (UK time), booked in App Store Connect. The pages change by themselves, both ways.
+OLD_PRICE = "<b>£6.99 once</b>"
+SALE = """<script>if(Date.now()>=Date.UTC(2027,0,5)&&Date.now()<Date.UTC(2027,1,1))document.querySelectorAll('.now-price').forEach(e=>e.textContent='£4.99 once until 31 January')</script>
+</body>"""
+
+
+def january(page):
+    assert OLD_PRICE in page, "the price wording has changed: update OLD_PRICE"
+    return page.replace(OLD_PRICE, '<b class="now-price">£6.99 once</b>').replace("</body>", SALE)
 
 
 def build(out, relink, ver):
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "postlark.html"), encoding="utf-8") as f:
-        doc = f.read()
+        doc = january(f.read())
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "MobileApplication", "name": "Postlark: Life in the UK Test", "operatingSystem": "iOS",
          "applicationCategory": "EducationalApplication", "url": "https://loadersstudios.com/life-in-uk/",
@@ -41,7 +51,7 @@ def build(out, relink, ver):
         f.write(relink(doc, path))
     for name in GUIDES:
         with open(os.path.join(here, "life-in-uk", name + ".html"), encoding="utf-8") as f:
-            page = f.read()
+            page = january(f.read())
         path = f"life-in-uk/{name}/index.html"
         os.makedirs(os.path.join(out, os.path.dirname(path)), exist_ok=True)
         with open(os.path.join(out, path), "w", encoding="utf-8") as f:
