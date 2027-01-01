@@ -119,7 +119,7 @@ sleep = f"""
 <p class="lead" style="margin-top:24px;font-size:1.2rem;color:var(--text-soft);max-width:44ch">Real vacuum cleaners, white, pink and brown noise, rain and fans, playing all night with no adverts.</p>
 {badges("homehum", "HomeHum")}
 <div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="button button-quiet" href="#faq">Questions answered</a></div>
-<p style="margin-top:20px;color:var(--text-soft)">Free on Google Play in the UK. No adverts, ever. Coming soon to iPhone.</p>
+<p style="margin-top:20px;color:var(--text-soft)">Free on the App Store and Google Play in the UK. No adverts, ever.</p>
 </div>
 <img class="shot-img" src="/assets/img/v2/homehum-home.webp" alt="HomeHum's home screen, with vacuum cleaner sounds to pick from" width="787" height="1400">
 </section>
@@ -141,7 +141,7 @@ sleep = f"""
 <div class="section-head"><h2 id="faq-title">Questions</h2></div>
 <div class="faq">
 <details><summary>Does it keep playing with the screen off?</summary><p>Yes. It plays until you stop it or the timer ends.</p></details>
-<details><summary>Is it really free?</summary><p>Yes. The 16 free sounds stay free. A membership with extra sounds and bigger mixes comes later, and is optional.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. The 16 free sounds stay free. HomeHum Plus is optional: 10 more sounds and bigger mixes for £1.99 a month, £12.99 a year or £24.99 once (UK prices). It is on iPhone and Android. See the <a href="/sleep-sounds/terms/">terms</a>.</p></details>
 <details><summary>Does it need the internet?</summary><p>No. Every sound is in the app, so it works on a plane, in a tent or with the wifi off.</p></details>
 <details><summary>Which vacuum sounds are there?</summary><p>Four, recorded from real machines: a big cylinder vacuum, the same vacuum in use, an old upright, and a vacuum heard from the next room. Each is a long recording blended so it never clicks or jumps.</p></details>
 <details><summary>Can I use it near a baby?</summary><p>Many parents do. Put the phone across the room, never in or on the cot, and keep the volume low. The app shows the same tip.</p></details>
@@ -157,10 +157,10 @@ sleep = f"""
 """
 SLEEP_LD = """<script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"MobileApplication","name":"HomeHum: Vacuum & White Noise","operatingSystem":"Android","applicationCategory":"HealthApplication","url":"https://loadersstudios.com/sleep-sounds/","installUrl":"https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Loaders Studios Ltd","url":"https://loadersstudios.com/"}},
+{"@type":"MobileApplication","name":"HomeHum: Vacuum & White Noise","operatingSystem":"iOS, Android","applicationCategory":"HealthApplication","url":"https://loadersstudios.com/sleep-sounds/","installUrl":"https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Loaders Studios Ltd","url":"https://loadersstudios.com/"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does it keep playing with the screen off?","acceptedAnswer":{"@type":"Answer","text":"Yes. It plays until you stop it or the timer ends."}},
-{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 16 free sounds stay free. A membership with extra sounds and bigger mixes comes later, and is optional."}},
+{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 16 free sounds stay free. HomeHum Plus is optional: 10 more sounds and bigger mixes for £1.99 a month, £12.99 a year or £24.99 once (UK prices). It is on iPhone and Android."}},
 {"@type":"Question","name":"Which vacuum sounds are there?","acceptedAnswer":{"@type":"Answer","text":"Four, recorded from real machines: a big cylinder vacuum, the same vacuum in use, an old upright, and a vacuum heard from the next room."}},
 {"@type":"Question","name":"Can I use it near a baby?","acceptedAnswer":{"@type":"Answer","text":"Many parents do. Put the phone across the room, never in or on the cot, and keep the volume low."}},
 {"@type":"Question","name":"Does it need the internet?","acceptedAnswer":{"@type":"Answer","text":"No. Every sound is in the app, so it works with the wifi off."}}
@@ -226,7 +226,7 @@ SLEEP_TERMS = """
 <p>The app plays sounds. It is not a medical device and does not diagnose or treat anything. Keep the volume at a comfortable level, and when using it for a baby, keep the volume low and the phone well away from the cot.</p>
 
 <h2>Memberships</h2>
-<p>Memberships are optional. The free sounds stay free. They are on sale on iPhone now and come to Android soon.</p>
+<p>Memberships are optional. The free sounds stay free. You buy them inside the app, through the App Store or Google Play.</p>
 <ul>
 <li><strong>Prices:</strong> £1.99 a month, £12.99 a year, or £24.99 once for life (UK prices). The price shown in the App Store or Google Play before you pay is the one that applies.</li>
 <li><strong>Paying:</strong> you buy through the App Store or Google Play, which takes the payment from your Apple Account or Google account when you confirm. We never see or keep your card or bank details.</li>

@@ -6,7 +6,8 @@ Only list a store link once the app is live on that store."""
 STORE = {
     "quizenshi": {"ios": "https://apps.apple.com/gb/app/quizenshi-anime-quiz-battles/id6845587491",
                   "play": "https://play.google.com/store/apps/details?id=com.quizenshi.app"},
-    "homehum": {"play": "https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds"},
+    "homehum": {"ios": "https://apps.apple.com/gb/app/id6845997504",
+                "play": "https://play.google.com/store/apps/details?id=com.loadersstudios.sleepsounds"},
     "defectloop": {"ios": "https://apps.apple.com/gb/app/defectloop-snagging-reports/id6846703426",
                    "play": "https://play.google.com/store/apps/details?id=com.loadersstudios.defectloop"},
     "postlark": {"ios": "https://apps.apple.com/gb/app/id6847297665"},
